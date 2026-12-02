@@ -15,7 +15,21 @@ type StrataModule = {
 };
 
 const URL_JS = "/strata/city.js";
-const URL_DATA = "/strata/city.json";
+// The bundled snapshot, for when the CDN copy (refreshed daily by strata's timer) can't be had.
+const URL_FALLBACK = "/strata/city.json";
+let dataUrl = URL_FALLBACK;
+
+async function cityJson(): Promise<string> {
+  for (const url of dataUrl === URL_FALLBACK ? [URL_FALLBACK] : [dataUrl, URL_FALLBACK]) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return await r.text();
+    } catch {
+      // try the next one
+    }
+  }
+  throw new Error("no city data");
+}
 const READY_EVENT = "strata:first-frame";
 
 let instance: Promise<{ module: StrataModule; canvas: HTMLCanvasElement }> | null = null;
@@ -80,7 +94,7 @@ function start(): Promise<{ module: StrataModule; canvas: HTMLCanvasElement }> {
     try {
       await preferWorkingBackend();
       const module = (await import(URL_JS)) as StrataModule;
-      const json = await (await fetch(URL_DATA)).text();
+      const json = await cityJson();
       await module.default();
       module.boot(json);
       module.mode("embed");
@@ -106,6 +120,7 @@ function start(): Promise<{ module: StrataModule; canvas: HTMLCanvasElement }> {
 
 export function mount(host: HTMLElement): () => void {
   const box = host.querySelector<HTMLElement>("[data-ab-strata-host]");
+  dataUrl = host.dataset.abStrataSrc || URL_FALLBACK;
   if (!box) return () => {};
   let left = false;
   let seen = true;

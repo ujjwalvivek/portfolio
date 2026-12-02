@@ -1,7 +1,8 @@
 {#- Strata: my git history as a self-building city (claude.proj/strata), in the home header's cornered frame. Every repo
     a tower, every contribution a star, every year a layer of rock. The scene loads as the box nears the viewport and
-    takes the page's drifting palette; until then, and without a graphics context, the box holds the header's spinner. -#}
-<section class="ab-strata" aria-labelledby="ab-strata-title" data-ab-strata>
+    takes the page's drifting palette. Its data comes fresh from the CDN each day (strata's timer uploads it), with the
+    copy in static/strata as the fallback; until then, and without a graphics context, the box holds the header's spinner. -#}
+<section class="ab-strata" aria-labelledby="ab-strata-title" data-ab-strata data-ab-strata-src="{{ config.extra.cdn }}/strata/city.json">
   <h2 class="sr-only" id="ab-strata-title">Strata: my git history as a city</h2>
   <div class="ab-strata-frame">
     <div class="ab-strata-inner" data-ab-strata-host>
