@@ -14,5 +14,8 @@ export function mount(root: HTMLElement): () => void {
   // the languages tide fetches its numbers as it nears the viewport
   const langs = root.querySelector<HTMLElement>("[data-ab-langs]");
   if (langs) undo.push(lazySection(langs, "/js/features/about-langs.js"));
+  // the city loads its wasm as it nears the viewport, like the languages tide
+  const strata = root.querySelector<HTMLElement>("[data-ab-strata]");
+  if (strata) undo.push(lazySection(strata, "/js/features/about-strata.js"));
   return () => undo.forEach((u) => u());
 }
