@@ -513,26 +513,4 @@ body.bg-off .ab-egg-key { animation: none; }
   transition: opacity 0.8s ease-out;
 }
 .ab-strata.is-live #strata-canvas { opacity: 1; }
-/* The about photo's caption bar, along the top here: the timeline strip owns the bottom of the scene. The scene's
-   date moves into the bar's right end. */
-.ab-strata-cap {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  top: 4px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0.45rem 0.9rem;
-  font-size: clamp(0.72rem, 1.5vw, 0.92rem);
-  font-weight: 500;
-  color: var(--text-color);
-  background: rgba(var(--bit-dark-color-rgb), 0.55);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-}
-.ab-strata-cap::after { content: ""; position: absolute; bottom: 0; left: -4px; right: -4px; border-bottom: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.8); }
-.ab-strata-text { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ab-strata-date { flex: 0 0 auto; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--dynamic-dominant-color); }
+.ab-strata-cap { display: flex; margin: 0.4rem 0 0; }

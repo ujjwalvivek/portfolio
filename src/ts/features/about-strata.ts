@@ -12,7 +12,6 @@ type StrataModule = {
   mode(m: string): void;
   site_palette(c: Float32Array): void;
   pause(p: boolean): void;
-  hud(): string;
 };
 
 const URL_JS = "/strata/city.js";
@@ -84,8 +83,7 @@ function start(): Promise<{ module: StrataModule; canvas: HTMLCanvasElement }> {
       const json = await (await fetch(URL_DATA)).text();
       await module.default();
       module.boot(json);
-      // No plate in the scene: the date sits in the caption bar, the timeline strip stays at the bottom.
-      module.mode("kiosk");
+      module.mode("embed");
       const buf = new Float32Array(18);
       unsubscribe = onColours((c) => {
         const { hslAverage } = derive([c.primary, c.secondary, c.accent]);
@@ -120,20 +118,6 @@ export function mount(host: HTMLElement): () => void {
   });
   io.observe(box);
 
-  // The bar's date follows the scene.
-  const dateEl = host.querySelector<HTMLElement>("[data-ab-strata-date]");
-  let lastDate = "";
-  const tick = setInterval(() => {
-    if (!live || !seen || !dateEl) return;
-    try {
-      const h = JSON.parse(live.module.hud() || "null") as { date?: string; ended?: boolean } | null;
-      const text = h?.date ? (h.ended ? `today · ${h.date}` : h.date) : "";
-      if (text !== lastDate) dateEl.textContent = lastDate = text;
-    } catch {
-      // a frame without a HUD yet
-    }
-  }, 250);
-
   instance ??= start();
   instance
     .then((got) => {
@@ -150,7 +134,6 @@ export function mount(host: HTMLElement): () => void {
 
   return () => {
     left = true;
-    clearInterval(tick);
     io.disconnect();
     host.classList.remove("is-live", "is-off");
     if (live) {
