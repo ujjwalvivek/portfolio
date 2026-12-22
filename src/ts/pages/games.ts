@@ -73,7 +73,7 @@ export function mount(root: HTMLElement): () => void {
     if (!v) {
       v = document.createElement("video");
       v.muted = v.loop = v.playsInline = true;
-      v.src = `${section.dataset.gmMedia}/${card.dataset.gmId}.mp4`;
+      v.src = card.dataset.gmClip!;
       card.querySelector(".gm-media")!.append(v);
     }
     const clip = v;

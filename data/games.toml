@@ -10,6 +10,7 @@
 # touch     true when it can be played without a keyboard
 # download  release page; code, blog, watch: other links (watch = "clip" opens the entry's own clip). A card shows play first, then one or two of the others, in the order download, watch, code, blog
 # clip      true when <media>/<id>.mp4 exists; still = true when only <media>/<id>.webp does
+# take      which filming this is, from the second on. Raise it when a clip or still is replaced: the CDN and browsers keep the old file for a day under the same address
 
 [[games]]
 id = "strike-a-note"
@@ -24,6 +25,7 @@ download = "https://github.com/ujjwalvivek/journey/releases/latest"
 watch = "https://github.com/ujjwalvivek/journey/blob/main/media/teaser/teaser.mp4"
 code = "https://github.com/ujjwalvivek/journey"
 clip = true
+take = 2
 
 [[games]]
 id = "lights-out"
@@ -149,6 +151,7 @@ on = ["desktop"]
 download = "https://loom.ujjwalvivek.com/"
 code = "https://github.com/ujjwalvivek/loom/tree/main/examples"
 clip = true
+take = 2
 
 [[games]]
 id = "greedysnek"

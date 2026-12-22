@@ -11,7 +11,7 @@
 {%- set media = config.extra.games_media -%}
 {%- set total = all | length -%}
 {%- set icons = {"download": "fa-file-download", "watch": "fa-desktop", "blog": "fa-newspaper", "code": "tfi-github"} -%}
-<section class="projects games" aria-labelledby="pj-title" data-gm data-gm-media="{{ media }}">
+<section class="projects games" aria-labelledby="pj-title" data-gm>
   <header class="pj-hero">
     <span class="pj-hero-icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#ri-gamepad-fill"/></svg></span>
     <div class="pj-hero-text">
@@ -50,11 +50,12 @@
     {%- set pic = clip or g.still | default(value=false) %}
     {#- the picture opens what the first button opens -#}
     {%- set_global main_href = play %}
-    {%- set own_clip = media ~ "/" ~ g.id ~ ".mp4" %}
+    {%- set take = "" %}{% if g.take is defined %}{% set take = "?take=" ~ g.take %}{% endif %}
+    {%- set own_clip = media ~ "/" ~ g.id ~ ".mp4" ~ take %}
     {%- if not play %}{% set_global main_href = g.download | default(value=g.code | default(value=own_clip)) %}{% endif %}
-    <article class="gm-card" id="{{ g.id }}" data-gm-id="{{ g.id }}" data-gm-on="{{ g.on | join(sep=" ") }}"{% if clip %} data-gm-clip{% endif %}>
+    <article class="gm-card" id="{{ g.id }}" data-gm-id="{{ g.id }}" data-gm-on="{{ g.on | join(sep=" ") }}"{% if clip %} data-gm-clip="{{ own_clip | safe }}"{% endif %}>
       <a class="gm-media{% if not pic %} is-blank{% endif %}" href="{{ main_href | safe }}" tabindex="-1" aria-hidden="true"{% if play and frame %} data-gm-play{% else %} target="_blank" rel="noopener"{% endif %}>
-        {%- if pic %}<img src="{{ media }}/{{ g.id }}.webp" alt="" width="800" height="450"{% if tier != "lead" %} loading="lazy"{% endif %} decoding="async">
+        {%- if pic %}<img src="{{ media }}/{{ g.id }}.webp{{ take }}" alt="" width="800" height="450"{% if tier != "lead" %} loading="lazy"{% endif %} decoding="async">
         {%- else %}<svg class="icon"><use href="/icons.svg#ri-gamepad-fill"/></svg>{% endif %}
       </a>
       <div class="gm-info">
