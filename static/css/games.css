@@ -105,7 +105,7 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 .is-quick .gm-tier-title { grid-column: 1 / -1; margin-bottom: -0.4rem; }
 .is-quick .gm-card { display: grid; grid-template-columns: 14rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
 .is-quick .gm-media { grid-row: 1 / -1; height: auto; min-height: 11rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
-.is-quick :is(img, video) { object-position: 0 50%; } /* both start at the left edge */
+#dino-blink :is(img, video) { object-position: 0 50%; } /* the dino runs at the left edge */
 .is-quick .gm-title { font-size: 1rem; }
 .is-quick .gm-text { font-size: 0.8rem; }
 
