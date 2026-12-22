@@ -6,7 +6,7 @@
 use crate::{mix, palette, rand_range, scale, text_width, HeaderAction, Pal, FONT, PAUSED, REDUCED};
 use core::cell::RefCell;
 use core::f32::consts::TAU;
-use core::sync::atomic::Ordering;
+use core::sync::atomic::{AtomicU32, Ordering};
 use engine::{BloomSettings, Context, GameApp, RenderLayer, SkyParams, Vec2};
 use wasm_bindgen::prelude::*;
 
@@ -35,6 +35,13 @@ thread_local! {
 #[wasm_bindgen]
 pub fn curtain_pointer(x: f32, y: f32) {
     POINTER.with(|p| *p.borrow_mut() = (x >= 0.0 && y >= 0.0).then_some((x, y)));
+}
+
+// How many games the page lists; the sky says it.
+static GAMES: AtomicU32 = AtomicU32::new(22);
+#[wasm_bindgen]
+pub fn curtain_games(n: u32) {
+    GAMES.store(n, Ordering::Relaxed);
 }
 
 /// The id of the game under a point, or an empty string.
@@ -300,6 +307,7 @@ pub struct Curtain {
     line_two: bool, // which of the two trains is on the bridge
     pointed: Option<&'static str>,
     time: f32,
+    age: f32, // since the strip appeared
 }
 
 fn lin(c: Rgb) -> Rgb {
@@ -435,7 +443,7 @@ impl GameApp for Curtain {
 
     fn init(ctx: &mut Context<HeaderAction>) -> Self {
         ctx.show_perf_hud = false;
-        ctx.target_fps = 0; // the screen's own rate
+        ctx.target_fps = 30; // as the header; the quarter-pixel steps keep it smooth
         ctx.bloom = BloomSettings { enabled: true, threshold: 0.8, intensity: 0.25, radius: 1.5 };
         let mut rng = ((js_sys::Math::random() * u32::MAX as f64) as u32) | 1;
         let mut at = Vec::new();
@@ -475,6 +483,7 @@ impl GameApp for Curtain {
             line_two: false,
             pointed: None,
             time: rand_range(&mut rng, 0.0, 40.0),
+            age: 0.0,
         }
     }
 
@@ -493,12 +502,14 @@ impl GameApp for Curtain {
         self.lit = (self.lit + dt * 0.9).min(1.0);
         if still {
             self.lit = 1.0;
+            self.age = 60.0;
             if self.train < 0.0 {
                 self.train = 210.0;
             }
             return;
         }
         self.time += dt;
+        self.age += dt;
         for (i, m) in CAST.iter().enumerate() {
             if self.pointed == Some(m.id) {
                 self.lag[i] += PACE * dt;
@@ -539,6 +550,28 @@ impl GameApp for Curtain {
         for &(x, y, p) in &self.stars {
             let a = 0.25 + 0.45 * (0.5 + 0.5 * (self.time * (0.6 + p) + p * TAU).sin());
             px(ctx, x.round(), y.round(), 1.0, 1.0, mix(tone.mid, [1.0, 1.0, 1.0], 0.6), a);
+        }
+
+        // written in stars: each letter comes out in turn, twinkles, and brightens where the lamp's beam crosses it
+        let line = format!("{} GAMES. {} JOURNEYING HOME.", GAMES.load(Ordering::Relaxed), CAST.len());
+        let dot = 1.5;
+        let x0 = snap((W - text_width(&line, dot, 1.0)) / 2.0);
+        for (i, ch) in line.chars().enumerate() {
+            let Some((_, g)) = FONT.iter().find(|(f, _)| *f == ch) else { continue };
+            let out = ((self.age - 0.8 - i as f32 * 0.07) * 1.6).clamp(0.0, 1.0);
+            for (r, row) in g.iter().enumerate() {
+                for (k, bit) in row.bytes().enumerate() {
+                    if bit != b'1' {
+                        continue;
+                    }
+                    let (x, y) = (x0 + (i as f32 * 4.0 + k as f32) * dot, 8.0 + r as f32 * dot);
+                    let twinkle = 0.80 + 0.20 * (self.time * 1.4 + (i * 7 + r * 3 + k * 5) as f32).sin();
+                    let hang = W / 2.0 + (self.spot - W / 2.0) * 0.82;
+                    let near = (1.0 - ((x - hang) / 16.0).powi(2)).max(0.0) * self.lit;
+                    let c = mix(mix(tone.mid, tone.light, 0.35), [1.0, 0.97, 0.9], near);
+                    px(ctx, x, y, dot - 0.25, dot - 0.25, c, out * (twinkle * 0.78 + near * 0.22));
+                }
+            }
         }
 
         // the city, far off: a paler row behind, then the towers, whose windows go on and off through the night
@@ -744,7 +777,7 @@ impl GameApp for Curtain {
         // Lunaland's lander, slowly, under the stars
         let ax = snap((self.time * 6.0 + 180.0).rem_euclid(W + 60.0) - 30.0);
         let fall = (self.time * 0.8).sin();
-        let ay = snap(16.0 + fall * 5.0);
+        let ay = snap(25.0 + fall * 4.0);
         let own = self.own(ax + 5.0).max(if self.pointed == Some("lunaland") { 1.0 } else { 0.0 });
         if (self.time * 0.8).cos() < 0.1 && !still {
             let len = 3.0 + (self.time * 22.0).sin().abs() * 3.0;

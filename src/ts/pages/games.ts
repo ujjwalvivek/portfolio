@@ -48,7 +48,6 @@ export function mount(root: HTMLElement): () => void {
     };
     text("[data-gm-active]", filter);
     text("[data-gm-count]", String(shown));
-    text("[data-gm-end-count]", String(shown));
     setParam("filter", filter === "all" ? null : filter);
   };
 

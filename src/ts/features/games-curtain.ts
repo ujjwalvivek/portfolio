@@ -12,6 +12,7 @@ type Curtain = {
   set_palette(c: Float32Array): void;
   set_paused(p: boolean): void;
   set_reduced_motion(r: boolean): void;
+  curtain_games(n: number): void;
   curtain_pointer(x: number, y: number): void;
   curtain_hit(x: number, y: number): string;
 };
@@ -160,6 +161,7 @@ export function mount(host: HTMLElement): () => void {
     if (signal.aborted) return;
     live = got;
     host.append(got.canvas);
+    got.module.curtain_games(document.querySelectorAll("[data-gm-id]").length);
     motion();
     pause();
     listen();

@@ -518,7 +518,7 @@ Real loading keeps honest indicators: the GitHub navigator while it fetches, mai
 
 **Limits.** A game that refuses frames (chess) opens in a new tab: frame = false in its entry. A new game site needs its address added to frame-src in static/_headers.
 
-**The strip at the foot.** The cast of the games walks home at night (game/src/curtain.rs). It is a second scene in the home header's wasm, picked by globalThis.journeyScene and run as its own copy of the module (features/games-curtain.ts), so the two share a cached file and no state. It costs 16 KB gzip on the wasm, loads only near the bottom of the page, stops when out of view or under an overlay, and stands still under reduced motion. If it can't start, it takes no room.
+**The strip at the foot.** The cast of the games walks home at night (game/src/curtain.rs). It is a second scene in the home header's wasm, picked by globalThis.journeyScene and run as its own copy of the module (features/games-curtain.ts), so the two share a cached file and no state. It costs 16 KB gzip on the wasm, loads only near the bottom of the page, stops when out of view or under an overlay, and stands still under reduced motion. If it can't start, it takes no room. Root shows the same strip after its mail terminal, from its own small crate (root/footer) with a copy of curtain.rs: change it here, then copy it there.
 
 ## 8. Repositories and locations
 
