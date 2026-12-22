@@ -399,12 +399,20 @@ fn art(ctx: &mut Cx, rows: &[&str], legs: &[&str], step: bool, ink: &[(char, u32
     }
 }
 
+// The header's letters, but an N that still reads as one at this size.
+fn glyph(ch: char) -> Option<[&'static str; 5]> {
+    if ch == 'N' {
+        return Some(["110", "101", "101", "101", "101"]);
+    }
+    FONT.iter().find(|(f, _)| *f == ch).map(|(_, g)| *g)
+}
+
 fn words(ctx: &mut Cx, text: &str, centre: f32, y: f32, c: Rgb, plate: Rgb) {
     let w = text_width(text, 1.0, 1.0);
     let x0 = (centre - w / 2.0).clamp(4.0, W - w - 4.0).round();
     px(ctx, x0 - 3.0, y - 3.0, w + 6.0, 11.0, plate, 0.9);
     for (i, ch) in text.chars().enumerate() {
-        let Some((_, g)) = FONT.iter().find(|(f, _)| *f == ch) else { continue };
+        let Some(g) = glyph(ch) else { continue };
         for (r, row) in g.iter().enumerate() {
             for (k, bit) in row.bytes().enumerate() {
                 if bit == b'1' {
@@ -548,16 +556,19 @@ impl GameApp for Curtain {
         let night = mix(pal.background, tone.mid, 0.05);
 
         for &(x, y, p) in &self.stars {
+            if (5.0..17.0).contains(&y) && (x - W / 2.0).abs() < 92.0 {
+                continue; // the line is written here
+            }
             let a = 0.25 + 0.45 * (0.5 + 0.5 * (self.time * (0.6 + p) + p * TAU).sin());
             px(ctx, x.round(), y.round(), 1.0, 1.0, mix(tone.mid, [1.0, 1.0, 1.0], 0.6), a);
         }
 
         // written in stars: each letter comes out in turn, twinkles, and brightens where the lamp's beam crosses it
-        let line = format!("{} GAMES. {} JOURNEYING HOME.", GAMES.load(Ordering::Relaxed), CAST.len());
-        let dot = 1.5;
+        let line = format!("{} DESTINATIONS LOADED. JOURNEY ON.", GAMES.load(Ordering::Relaxed));
+        let dot = 1.25; // small enough for the whole line on a phone
         let x0 = snap((W - text_width(&line, dot, 1.0)) / 2.0);
         for (i, ch) in line.chars().enumerate() {
-            let Some((_, g)) = FONT.iter().find(|(f, _)| *f == ch) else { continue };
+            let Some(g) = glyph(ch) else { continue };
             let out = ((self.age - 0.8 - i as f32 * 0.07) * 1.6).clamp(0.0, 1.0);
             for (r, row) in g.iter().enumerate() {
                 for (k, bit) in row.bytes().enumerate() {
