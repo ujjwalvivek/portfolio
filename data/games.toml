@@ -125,6 +125,34 @@ code = "https://github.com/ujjwalvivek/htmlraycaster"
 clip = true
 
 [[games]]
+id = "journey-original"
+tier = "main"
+title = "Journey: The Original Portfolio"
+text = "A train crosses a bridge through dusk, monsoon and sakura, with weather, music and narration. A diorama made of shaders, three years in the making. It shares only its name with Journey, the engine."
+made = ["WebGPU", "WGSL"]
+on = ["browser"]
+play = "https://thejourney.ujjwalvivek.com/"
+keys = "space starts and stops the train, m next mood, h panel, r reset"
+touch = true
+gpu = true
+code = "https://github.com/ujjwalvivek/journey-original"
+clip = true
+
+[[games]]
+id = "shadertrain"
+tier = "main"
+title = "ShaderTrain"
+text = "An endless night train past a city that one shader draws. Eight moods, each with its own sound, and stations you can stop at or skip."
+made = ["WebGPU", "WGSL", "Vue"]
+on = ["browser"]
+play = "https://shadertrain.ujjwalvivek.com/"
+keys = "e gets on, space stops the train, [ and ] change speed, h panel"
+touch = true
+gpu = true
+code = "https://github.com/ujjwalvivek/shadertrain"
+clip = true
+
+[[games]]
 id = "dino-blink"
 tier = "more"
 title = "Dino Blink"
