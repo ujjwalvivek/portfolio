@@ -55,6 +55,12 @@ pub fn curtain_hit(x: f32, y: f32) -> String {
     })
 }
 
+/// Where a game's character is now, in scene units: x, y, width, height. Empty if it isn't on stage.
+#[wasm_bindgen]
+pub fn curtain_box(id: &str) -> Vec<f32> {
+    HITS.with(|h| h.borrow().iter().find(|b| b.id == id).map_or(Vec::new(), |b| vec![b.x, b.y, b.w, b.h]))
+}
+
 type Rgb = [f32; 3];
 const fn rgb(hex: u32) -> Rgb {
     [((hex >> 16) & 255) as f32 / 255.0, ((hex >> 8) & 255) as f32 / 255.0, (hex & 255) as f32 / 255.0]
