@@ -19,12 +19,15 @@
   {%- set blog_sec = get_section(path="blog/_index.md") -%}
   {%- set blog_n = blog_sec.pages | length -%}
   {%- set proj_data = load_data(path="data/projects.toml") -%}
-  {%- set proj_n = proj_data.projects | length %}
+  {%- set proj_n = proj_data.projects | length -%}
+  {%- set game_data = load_data(path="data/games.toml") -%}
+  {%- set game_n = game_data.games | length %}
   <nav class="home-nav" aria-label="Sections">
     {%- for c in [
-      ["01", "/blog/", "~/blog", "b", "Logs", blog_n ~ " logs: engines, tools, postmortems"],
-      ["02", "/about/", "~/about", "a", "About", "who i am, what i build, the resume"],
-      ["03", "/projects/", "~/projects", "p", "Projects", proj_n ~ " projects, product and code"]
+      ["01", "/blog/", "~/blog", "b", "Logs", blog_n ~ " logs and postmortems"],
+      ["02", "/about/", "~/about", "a", "About", "who i am, and the resume"],
+      ["03", "/projects/", "~/projects", "p", "Projects", proj_n ~ " projects, all kinds"],
+      ["04", "/games/", "~/games", "g", "Games", game_n ~ " games, play them here"]
     ] %}
     <a class="home-cta" href="{{ c[1] }}">
       <span class="cta-top"><span class="cta-idx">{{ c[0] }}</span><span class="cta-path">{{ c[2] }}</span><span class="cta-keys" aria-hidden="true"><kbd>g</kbd><kbd>{{ c[3] }}</kbd></span></span>

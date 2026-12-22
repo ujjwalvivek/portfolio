@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block styles %}<link rel="stylesheet" href="/css/projects.css"><link rel="stylesheet" href="/css/games.css">{% endblock styles %}
+{% block page_styles %}/css/projects.css /css/games.css{% endblock page_styles %}
+{% block modules %}/js/pages/games.js{% endblock modules %}
+{% block content %}
+{#- Every game in one place, from data/games.toml. The hero, filter panel, tags and buttons are the Projects page's own
+    (projects.css); games.css adds the pictures. All links work without JS: Play is a link to the game. With JS it opens
+    the player over this page, at an address of its own (/games/?play=<id>). -#}
+{%- set data = load_data(path="data/games.toml") -%}
+{%- set all = data.games -%}
+{%- set media = config.extra.games_media -%}
+{%- set total = all | length -%}
+{%- set icons = {"download": "fa-file-download", "watch": "fa-desktop", "blog": "fa-newspaper", "code": "tfi-github"} -%}
+<section class="projects games" aria-labelledby="pj-title" data-gm data-gm-media="{{ media }}">
+  <header class="pj-hero">
+    <span class="pj-hero-icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#ri-gamepad-fill"/></svg></span>
+    <div class="pj-hero-text">
+      <h1 id="pj-title">Games Directory</h1>
+      <p>jump in. die a bunch. have fun.</p>
+    </div>
+    <span class="pj-corners" aria-hidden="true"></span>
+  </header>
+
+  <div class="pj-panel" role="group" aria-labelledby="pj-panel-title">
+    <p class="pj-panel-title" id="pj-panel-title">select_game</p>
+    <div class="pj-panel-row">
+      <span class="pj-prompt">ls ~/games</span>
+      <div class="pj-filters">
+        <button class="pj-filter" type="button" aria-pressed="true" data-gm-filter="all">--All</button>
+        <button class="pj-filter" type="button" aria-pressed="false" data-gm-filter="browser">--Browser</button>
+        <button class="pj-filter" type="button" aria-pressed="false" data-gm-filter="desktop">--Desktop</button>
+        <button class="pj-filter gm-random" type="button" title="Play one at random" data-gm-random><svg class="icon" aria-hidden="true"><use href="/icons.svg#ri-dice-fill"/></svg>Random</button>
+      </div>
+      <p class="pj-status" role="status">active filter: <span class="pj-status-filter" data-gm-active>all</span> <span class="pj-status-count"><span data-gm-count>{{ total }}</span> games found</span> <span class="pj-ok">[OK]</span></p>
+    </div>
+  </div>
+
+  {%- for t in [["lead", ""], ["main", ""], ["more", "smaller ones"], ["self", "these play themselves"]] %}
+  {%- set tier = t[0] %}
+  <div class="gm-tier is-{{ tier }}" data-gm-tier>
+    {%- if t[1] %}<h2 class="gm-tier-title">{{ t[1] }}</h2>{% endif %}
+    {%- for g in all %}{% if g.tier == tier %}
+    {%- set play = g.play | default(value="") %}
+    {%- set touch = g.touch | default(value=false) %}
+    {%- set frame = g.frame | default(value=true) %}
+    {%- set clip = g.clip | default(value=false) %}
+    {%- set pic = clip or g.still | default(value=false) %}
+    {#- the picture opens what the first button opens -#}
+    {%- set_global main_href = play %}
+    {%- if not play %}{% set_global main_href = g.download | default(value=g.code) %}{% endif %}
+    <article class="gm-card" id="{{ g.id }}" data-gm-id="{{ g.id }}" data-gm-on="{{ g.on | join(sep=" ") }}"{% if clip %} data-gm-clip{% endif %}>
+      <a class="gm-media{% if not pic %} is-blank{% endif %}" href="{{ main_href | safe }}" tabindex="-1" aria-hidden="true"{% if play and frame %} data-gm-play{% else %} target="_blank" rel="noopener"{% endif %}>
+        {%- if pic %}<img src="{{ media }}/{{ g.id }}.webp" alt="" width="800" height="450"{% if tier != "lead" %} loading="lazy"{% endif %} decoding="async">
+        {%- else %}<svg class="icon"><use href="/icons.svg#ri-gamepad-fill"/></svg>{% endif %}
+      </a>
+      <div class="gm-info">
+        {%- if tier == "lead" or tier == "main" %}<h2 class="gm-title">{{ g.title }}</h2>{% else %}<h3 class="gm-title">{{ g.title }}</h3>{% endif %}
+        <p class="gm-text">{{ g.text }}</p>
+        <ul class="pj-tag-list gm-tags" aria-label="Made with">
+          {%- for m in g.made %}<li class="pj-tag">{{ m | lower }}</li>{% endfor %}
+          {%- if play and not touch %}<li class="pj-tag gm-keys-only">needs a keyboard</li>{% endif %}
+        </ul>
+      </div>
+      <div class="gm-actions">
+        {%- if play %}
+        <a class="pj-btn is-play" href="{{ play | safe }}"{% if frame %} data-gm-play data-gm-title="{{ g.title }}" data-gm-keys="{{ g.keys | default(value="") }}"{% if g.gpu is defined %} data-gm-gpu{% endif %}{% else %} target="_blank" rel="noopener"{% endif %}><svg class="icon" aria-hidden="true"><use href="/icons.svg#ri-play-fill"/></svg>Play<span class="sr-only"> {{ g.title }}</span></a>
+        {%- endif %}
+        {%- set limit = 2 %}{% if tier == "lead" %}{% set limit = 3 %}{% endif %}{% if play and tier != "lead" %}{% set limit = 1 %}{% endif %}
+        {%- if play and tier == "main" %}{% set limit = 2 %}{% endif %}
+        {%- set_global used = 0 %}
+        {%- for k in ["download", "watch", "code", "blog"] %}{% if g[k] is defined and used < limit %}{% set_global used = used + 1 %}
+        {%- set href = g[k] %}{% if k == "blog" %}{% set post = get_page(path="blog/" ~ g[k] ~ ".md") %}{% set href = post.path %}{% endif %}
+        <a class="pj-btn" href="{{ href | safe }}"{% if k != "blog" %} target="_blank" rel="noopener"{% endif %}><svg class="icon" aria-hidden="true"><use href="/icons.svg#{{ icons[k] }}"/></svg>{{ k | title }}<span class="sr-only">: {{ g.title }}</span></a>
+        {%- endif %}{% endfor %}
+      </div>
+    </article>
+    {%- endif %}{% endfor %}
+  </div>
+  {%- endfor %}
+
+  <p class="pj-end">console.log() &rArr; PASSED. games_loaded(<span data-gm-end-count>{{ total }}</span>)</p>
+</section>
+{% endblock content %}

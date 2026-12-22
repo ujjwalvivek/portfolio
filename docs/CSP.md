@@ -14,10 +14,11 @@ Every origin below was seen in a headless run of every page and feature, or is a
 | img-src     | 'self' data: cdn.ujjwalvivek.com raw.githubusercontent.com              | Post images and covers, the dino sprite, navigator images and post screenshots from GitHub; data: for small CSS icons |
 | font-src    | 'self' https://cdn.ujjwalvivek.com                                       | Subset fonts live on the CDN under fonts/<family>/s1/ |
 | connect-src | 'self' echopoint (https and wss) cdn.ujjwalvivek.com api.github.com raw.githubusercontent.com api.emailjs.com | Widgets, langs, store and the click socket; resume PDF fetch; navigator fallbacks; terminal mail send |
-| frame-src   | 'self' challenges.cloudflare.com www.youtube.com journey, baremetal and gogs on ujjwalvivek.com | Turnstile; post embeds; 'self' for /games/dino-blink.html |
+| frame-src   | 'self' challenges.cloudflare.com www.youtube.com journey, baremetal, gogs, tinyts, svgmetro, davefuck, ironvesper, stonkclimbracing, lunaland, rubis and mazerunner on ujjwalvivek.com | Turnstile; post embeds; the player on /games/; 'self' for /games/dino-blink.html and /games/requiem.html |
 | worker-src  | 'self'                                                                  | pdf.js runs its worker as a same-origin module worker (no blob:) |
 | child-src   | 'self'                                                                  | Only for old browsers without worker-src |
-| media-src, manifest-src | 'self'                                                      | |
+| media-src | 'self' cdn.ujjwalvivek.com | game clips |
+| manifest-src | 'self' | |
 | object-src  | 'none'                                                                  | |
 | base-uri    | 'self'                                                                  | |
 | form-action | 'self'                                                                  | No forms post anywhere; mail goes through fetch |
@@ -25,7 +26,9 @@ Every origin below was seen in a headless run of every page and feature, or is a
 
 The audio worklet (/js/shell/audio-worklet.js) is governed by script-src 'self'.
 
-## /games/*
+## /games/dino-blink* and /games/requiem*
+
+The Games page itself (/games/) keeps the site policy; only the two game frames under it get this one.
 
 The Dino Blink frame gets its own policy: the /* CSP is detached with `! Content-Security-Policy` and replaced with a stricter one that only allows the site itself, the site's font CDN for the no-WebGPU message, and frame-ancestors 'self' so posts can frame it. The game is vendored into /vendor/dino-blink@1.0.1/ by scripts/vendor.mjs, so nothing in the frame comes from another origin. Its inline style and scripts moved to dino-blink.css and dino-blink.js.
 

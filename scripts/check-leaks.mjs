@@ -20,6 +20,7 @@ const ROUTE = [
   ["/blog/", "/js/pages/blog-list.js"],
   [POST, "/js/pages/post.js"],
   ["/projects/", "/js/pages/projects.js"],
+  ["/games/", "/js/pages/games.js"],
   ["/", "/js/pages/home.js"],
 ];
 

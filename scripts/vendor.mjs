@@ -23,6 +23,17 @@ const PACKAGES = [
       "package/LICENSE": "dino-blink/LICENSE",
     },
   },
+  // Requiem, played on /games/ through /games/requiem.html.
+  {
+    name: "@ujjwalvivek/requiem",
+    version: "1.0.1",
+    integrity: "sha512-YtOHIavWI0LMbgAeKSEkLlS1yqZhituQ9KB/SHBvL4ca3UF2Gm6wF4v+ws2wjy4r2dDpctNvh2d6XJYuP786OA==",
+    files: {
+      "package/requiem.js": "requiem/requiem.js",
+      "package/requiem_bg.wasm": "requiem/requiem_bg.wasm",
+      "package/LICENSE": "requiem/LICENSE",
+    },
+  },
   // PDF viewer (D-004). The modern ESM build only: no cmaps, standard fonts or wasm decoders, since the resume PDFs
   // embed their fonts and carry no JPX/JBIG2 images. pdf.js then falls back to built-in handling for anything else.
   {

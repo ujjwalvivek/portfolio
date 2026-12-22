@@ -115,7 +115,7 @@
 /* Nav: three terminal cards. A glow line on top (as the engine cards), a strip with the index, the path and the
    page's keyboard chord, then v3's <Label/> with an arrow, and one plain line on what is there. Hover tints the card,
    turns its frame to the accent, slides the arrow and sweeps v3's light across it. */
-.home-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; width: 100%; }
+.home-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; width: 100%; }
 .home-cta {
   position: relative;
   overflow: hidden;

@@ -14,7 +14,7 @@ import { navigate } from "../shell/router.js";
 import { setWallpaper, wallpaperOn } from "../shell/wallpaper.js";
 import { score, tokens, type Searchable } from "./palette-search.js";
 
-type Group = "go to" | "commands" | "posts" | "projects";
+type Group = "go to" | "commands" | "posts" | "projects" | "games";
 type Item = Searchable & {
   group: Group;
   icon: string; // a sprite id, or a glyph when it starts with "="
@@ -24,7 +24,7 @@ type Item = Searchable & {
   run(): void | Promise<void>;
 };
 type Entry = { t: string; u: string; d: string; g: string[]; y?: string };
-type Index = { posts: Entry[]; projects: Entry[] };
+type Index = { posts: Entry[]; projects: Entry[]; games: Entry[] };
 
 const INDEX = "/palette-index.json";
 const LIMIT = 6; // posts and projects shown per group while searching
@@ -76,6 +76,7 @@ const BASE: Item[] = [
   page("About Moi", "about", "gi-hollow-cat", "about me vivek resume cv"),
   page("Blog", "blog", "ri-markdown-fill", "blog logs posts writing"),
   page("Projects", "projects", "ri-archive-fill", "projects work portfolio"),
+  page("Games", "games", "ri-gamepad-fill", "games play arcade browser download"),
   {
     group: "commands", title: "GitHub Terminal Explorer", icon: "im-terminal", desc: "",
     words: "terminal github vscode editor filesystem navigator repos",
@@ -113,7 +114,10 @@ function fromIndex(data: Index): Item[] {
     group: "projects", title: p.t, desc: p.d, tags: p.g, icon: "fa-reg-folder-open", words: p.g.join(" "),
     run: () => go(p.u, () => document.getElementById(p.u.split("#")[1] ?? "")?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true })),
   }));
-  return [...posts, ...projects];
+  const games = data.games.map<Item>((g) => ({
+    group: "games", title: g.t, desc: g.d, tags: g.g, icon: "ri-gamepad-fill", words: `${g.g.join(" ")} game play`, run: () => go(g.u),
+  }));
+  return [...posts, ...projects, ...games];
 }
 
 function results(query: string): { group: Group; items: Item[] }[] {
@@ -133,7 +137,7 @@ function results(query: string): { group: Group; items: Item[] }[] {
   return [...groups]
     .map(([group, list]) => {
       list.sort((a, b) => b.s - a.s);
-      const cut = group === "posts" || group === "projects" ? list.slice(0, LIMIT) : list;
+      const cut = group === "posts" || group === "projects" || group === "games" ? list.slice(0, LIMIT) : list;
       return { group, items: cut.map((x) => x.item), best: list[0]?.s ?? 0 };
     })
     .sort((a, b) => b.best - a.best);

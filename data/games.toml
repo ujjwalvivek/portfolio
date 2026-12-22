@@ -1,0 +1,245 @@
+# Games. Rendered by templates/games.html; adding a game is one entry here plus a clip. Order here is the page order.
+# An id is stable: it is the anchor (/games/#svg-metro), the player link (/games/?play=svg-metro) and the media's file name.
+#
+# tier      lead (one, across the page), main (cards), more (rows), self (rows: programs that do the playing)
+# text      what it is, one or two plain sentences
+# made      language and engine, first one first
+# on        browser, desktop: what the filters and the status line go by
+# play      where it runs in a browser. It opens in the page's own player unless frame = false (sites that refuse frames)
+# keys      controls, shown under the player
+# touch     true when it can be played without a keyboard
+# download  release page; code, blog, watch: other links. A card shows play first, then one or two of the others, in the order download, watch, code, blog
+# clip      true when <media>/<id>.mp4 exists; still = true when only <media>/<id>.webp does
+
+[[games]]
+id = "strike-a-note"
+tier = "lead"
+title = "Strike A Note"
+text = "The foundry has gone deaf, and they melt every bell. A fast, hard action game: parry on the blow, swing from the bells, six floors and a boss at the end of each. My engine, Journey, exists to run it."
+made = ["Rust", "Journey"]
+on = ["browser", "desktop"]
+play = "https://journey.ujjwalvivek.com/"
+keys = "keyboard or gamepad, the game shows its own controls"
+download = "https://github.com/ujjwalvivek/journey/releases/latest"
+watch = "https://github.com/ujjwalvivek/journey/blob/main/media/teaser/teaser.mp4"
+code = "https://github.com/ujjwalvivek/journey"
+clip = true
+
+[[games]]
+id = "lights-out"
+tier = "main"
+title = "Who Put the Lights Out?"
+text = "The lighthouse is dark, every map is blank, and nobody is owning up. Ink your map back in by walking, across four islands that are different every game."
+made = ["TypeScript", "TinyTS"]
+on = ["browser"]
+play = "https://tinyts.ujjwalvivek.com/game/"
+keys = "wasd walk, space sword, e talk, m map"
+touch = true
+code = "https://github.com/ujjwalvivek/tinyts/tree/main/game"
+clip = true
+
+[[games]]
+id = "voxelhalla"
+tier = "main"
+title = "Voxelhalla"
+text = "A grim voxel survivors game with room for 90,000 enemies at once. Three vessels, ten weapons, and a horde that grows by orders of magnitude after the second minute."
+made = ["C", "raylib"]
+on = ["desktop"]
+download = "https://github.com/ujjwalvivek/voxelhalla/releases/latest"
+code = "https://github.com/ujjwalvivek/voxelhalla"
+clip = true
+
+[[games]]
+id = "8bitaxe"
+tier = "main"
+title = "8bitaxe"
+text = "One axe, one small forest. Chop, buy better tools, automate, and work up to harvesting it from orbit. The world is finite, and you can see it going."
+made = ["C", "raylib"]
+on = ["desktop"]
+download = "https://github.com/ujjwalvivek/8bitaxe/releases/latest"
+code = "https://github.com/ujjwalvivek/8bitaxe"
+clip = true
+
+[[games]]
+id = "svg-metro"
+tier = "main"
+title = "SVG Metro"
+text = "A Mini Metro-inspired transport sim where the whole game is one SVG file. Draw lines, move people, keep the stations from filling up."
+made = ["TypeScript", "SVG"]
+on = ["browser"]
+play = "https://svgmetro.ujjwalvivek.com/"
+keys = "click stations to draw a line"
+touch = true
+code = "https://github.com/ujjwalvivek/svgmetro"
+clip = true
+
+[[games]]
+id = "baremetal"
+tier = "main"
+title = "Baremetal"
+text = "A Wolfenstein-style raycaster in pure x86-64 assembly. No libc, no floating point, a 69 KB binary, and it draws in a terminal."
+made = ["Assembly"]
+on = ["browser", "desktop"]
+play = "https://baremetal.ujjwalvivek.com/"
+keys = "wasd move, space shoot, e doors, q quit"
+download = "https://github.com/ujjwalvivek/baremetal/releases/latest"
+blog = "log_0009_baremetal"
+code = "https://github.com/ujjwalvivek/baremetal"
+clip = true
+
+[[games]]
+id = "davefuck"
+tier = "main"
+title = "Davefuck"
+text = "Dangerous Dave, written in Brainfuck. Everything that happens in it is a cell changing on a tape. About 60 KB to download."
+made = ["Brainfuck"]
+on = ["browser"]
+play = "https://davefuck.ujjwalvivek.com/"
+keys = "arrows move and jump, space shoot, left alt jetpack, r restart"
+code = "https://github.com/ujjwalvivek/davefuck"
+clip = true
+
+[[games]]
+id = "requiem"
+tier = "main"
+title = "Requiem"
+text = "A stark bullet heaven: fewer, faster, deadlier enemies. You only move, the rest fires by itself. No image or sound files, all of it is made in code."
+made = ["Rust", "Journey"]
+on = ["browser"]
+play = "/games/requiem.html"
+keys = "wasd or arrows move, click an upgrade, space restarts"
+gpu = true
+code = "https://github.com/ujjwalvivek/requiem"
+clip = true
+
+[[games]]
+id = "iron-vesper"
+tier = "main"
+title = "Iron Vesper"
+text = "A first-person shooter on a classic raycaster, in one HTML file. Doors, an automap, and things in the dark."
+made = ["JavaScript"]
+on = ["browser"]
+play = "https://ironvesper.ujjwalvivek.com/"
+keys = "wasd move, mouse aim and fire, e interact, shift sprint, tab automap"
+code = "https://github.com/ujjwalvivek/htmlraycaster"
+clip = true
+
+[[games]]
+id = "dino-blink"
+tier = "more"
+title = "Dino Blink"
+text = "An endless runner about a dino who blinks instead of jumping. It began as an easter egg on this site."
+made = ["Rust", "Journey"]
+on = ["browser"]
+play = "/games/dino-blink.html"
+keys = "click to start, hold space to blink"
+gpu = true
+blog = "log_0005_finally_it_happened"
+code = "https://github.com/ujjwalvivek/dino-blink"
+clip = true
+
+[[games]]
+id = "stonk"
+tier = "more"
+title = "Stonk Climb Racing"
+text = "The stock chart is the road. Pick a ticker, drive over it, collect coins, don't crash."
+made = ["TypeScript", "Matter.js"]
+on = ["browser"]
+play = "https://stonkclimbracing.ujjwalvivek.com/"
+keys = "right gas, left brake, space start, r restart"
+touch = true
+code = "https://github.com/ujjwalvivek/stonkclimbracing"
+clip = true
+
+[[games]]
+id = "lunaland"
+tier = "more"
+title = "Lunaland"
+text = "A WebGPU port of Space Lander, a lunar lander from Shadertoy that runs its physics on the GPU."
+made = ["WGSL"]
+on = ["browser"]
+play = "https://lunaland.ujjwalvivek.com/"
+keys = "arrows rotate, space boosters"
+gpu = true
+code = "https://github.com/ujjwalvivek/lunaland"
+clip = true
+
+[[games]]
+id = "loom-mario"
+tier = "more"
+title = "Loom Mario"
+text = "The platformer that ships with Loom, my Go engine. It also runs in a terminal."
+made = ["Go", "Loom"]
+on = ["desktop"]
+download = "https://loom.ujjwalvivek.com/"
+code = "https://github.com/ujjwalvivek/loom/tree/main/examples"
+
+[[games]]
+id = "greedysnek"
+tier = "more"
+title = "GreedySnek"
+text = "Snake in 3D, alone or against another player. An Android prototype from 2023."
+made = ["Unity", "C#"]
+on = []
+blog = "proj_0002_greedysnek"
+code = "https://github.com/ujjwalvivek/GreedySnek"
+clip = true
+
+[[games]]
+id = "the-reckoning"
+tier = "more"
+title = "The Reckoning"
+text = "A multiplayer horror shooter from 2021, never released. The project broke at 35 GB; these are the 44 scripts I got back."
+made = ["Unity", "C#"]
+on = []
+code = "https://github.com/ujjwalvivek/TheReckoning"
+
+[[games]]
+id = "rubis"
+tier = "self"
+title = "Rubis"
+text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
+made = ["JavaScript", "Three.js"]
+on = ["browser"]
+play = "https://rubis.ujjwalvivek.com/"
+keys = "drag a layer to turn it, drag outside to look around"
+touch = true
+code = "https://github.com/ujjwalvivek/rubis"
+clip = true
+
+[[games]]
+id = "chessengine"
+tier = "self"
+title = "Chessengine"
+text = "A chess engine written from scratch. Play it, or have it take your game apart."
+made = ["Rust", "WASM"]
+on = ["browser"]
+play = "https://chess.ujjwalvivek.com/"
+frame = false
+touch = true
+code = "https://github.com/ujjwalvivek/chessengine"
+still = true
+
+[[games]]
+id = "mazerunner"
+tier = "self"
+title = "MazeRunner"
+text = "Digs a maze and finds the shortest way out, in x86-64 assembly. The animation is an SVG it wrote."
+made = ["Assembly"]
+on = ["browser", "desktop"]
+play = "https://mazerunner.ujjwalvivek.com/"
+keys = "nothing to press, just watch"
+touch = true
+download = "https://github.com/ujjwalvivek/mazerunner/releases/latest"
+code = "https://github.com/ujjwalvivek/mazerunner"
+clip = true
+
+[[games]]
+id = "bootsnaktor"
+tier = "self"
+title = "Bootsnaktor"
+text = "Snake that plays itself with no operating system under it. One version fits in a 512-byte boot sector."
+made = ["Assembly"]
+on = []
+code = "https://github.com/ujjwalvivek/bootsnaktor"
+clip = true

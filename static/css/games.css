@@ -1,0 +1,123 @@
+/* Games. The hero, panel, tags, buttons and end line are projects.css; this file adds the pictures and the player.
+   Same states as everywhere: dashed while inert, solid 2px in the accent when hovered, focused or linked to. */
+
+.gm-random { display: inline-flex; align-items: center; gap: 0.4rem; }
+.gm-random .icon { font-size: 0.95rem; }
+
+.gm-tier { display: grid; gap: 1.2rem; margin-bottom: 1.2rem; }
+.gm-tier[hidden], .gm-card[hidden] { display: none; }
+.gm-tier.is-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gm-tier.is-more, .gm-tier.is-self { gap: 0.8rem; margin-top: 2.4rem; }
+.gm-tier-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dynamic-dominant-color);
+}
+.gm-tier-title::after { content: ""; flex: 1; border-top: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.5); }
+
+.gm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(var(--background-color-rgb), 0.4);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 2px dashed rgba(var(--dynamic-dominant-color-rgb), 0.2);
+  scroll-margin: 5rem 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.gm-card:hover, .gm-card:has(:focus-visible), .gm-card.is-target {
+  border-style: solid;
+  border-color: var(--dynamic-dominant-color);
+  background: rgba(var(--background-color-rgb), 0.55);
+}
+
+/* The picture. Its box has the final size from the start; the clip fades in over it once it can play. */
+.gm-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bit-dark-color);
+  border-bottom: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6);
+}
+.gm-media img, .gm-media video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.gm-media video { opacity: 0; transition: opacity 0.2s ease; }
+.gm-media video.is-on { opacity: 1; }
+.gm-media.is-blank { display: grid; place-items: center; color: rgba(var(--dynamic-dominant-color-rgb), 0.7); }
+.gm-media.is-blank .icon { font-size: 1.6rem; }
+
+.gm-info { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: 0.9rem 1rem 0; }
+.gm-title { margin: 0; font-family: var(--font-neon); font-size: 1.05rem; font-weight: 700; line-height: 1.3; color: var(--text-color); }
+.gm-text { margin: 0; font-size: 0.82rem; font-weight: 300; line-height: 1.55; color: rgba(var(--text-color-rgb), 0.85); }
+.gm-tags { margin-top: auto; padding-top: 0.3rem; }
+.gm-tags > .gm-keys-only { display: none; color: var(--status-warn-color); }
+@media (hover: none) and (pointer: coarse) { .gm-tags > .gm-keys-only { display: flex; } }
+.gm-actions { display: flex; gap: 0.6rem; padding: 0.9rem 1rem 1rem; }
+
+/* Play is the one filled key on a card. */
+.pj-btn.is-play {
+  --focus-bg: var(--brackets-ink), var(--dynamic-dominant-color);
+  color: var(--background-color);
+  font-weight: 700;
+  text-shadow: none;
+  background: var(--dynamic-dominant-color);
+  border: 2px solid var(--dynamic-dominant-color);
+}
+a.pj-btn.is-play:hover { color: var(--background-color); background: color-mix(in srgb, var(--dynamic-dominant-color) 80%, var(--text-color)); }
+a.pj-btn.is-play:focus-visible { color: var(--background-color); }
+
+/* The lead: the picture across the page with the title on its lower edge, so the name shows before any scrolling. */
+.games .pj-hero { margin-bottom: 2.6rem; }
+.is-lead .gm-media { aspect-ratio: 2 / 1; border-bottom: 0; }
+.is-lead .gm-media::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(to top, rgba(var(--background-color-rgb), 0.9), transparent); }
+.is-lead .gm-card { border: 2px solid rgba(var(--dynamic-dominant-color-rgb), 0.45); }
+.is-lead .gm-card:hover, .is-lead .gm-card:has(:focus-visible), .is-lead .gm-card.is-target { border-color: var(--dynamic-dominant-color); }
+.is-lead .gm-info { position: relative; margin-top: -3.6rem; padding: 0 1.4rem; pointer-events: none; }
+.is-lead .gm-title { font-family: var(--font-krypton); font-size: 2.2rem; font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; }
+.is-lead .gm-text { max-width: 44rem; font-size: 0.92rem; }
+.is-lead .gm-actions { padding: 1.1rem 1.4rem 1.4rem; }
+.is-lead .pj-btn { padding-block: 0.65rem; }
+
+/* Rows: a small picture, the words, the buttons. */
+:is(.is-more, .is-self) .gm-card { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; align-items: center; }
+:is(.is-more, .is-self) .gm-media { align-self: stretch; aspect-ratio: auto; min-height: 6.2rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
+:is(.is-more, .is-self) .gm-info { gap: 0.3rem; padding: 0.7rem 1.1rem; }
+:is(.is-more, .is-self) .gm-title { font-size: 0.92rem; }
+:is(.is-more, .is-self) .gm-text { font-size: 0.78rem; line-height: 1.5; }
+:is(.is-more, .is-self) .gm-tags { margin-top: 0; }
+:is(.is-more, .is-self) .gm-actions { padding: 0 0.75rem 0 0; }
+
+/* The player: the shell's overlay, as large as the space between the bars allows. */
+.overlay:has(.gm-player-card) { align-items: stretch; padding-inline: 0.6rem; }
+.overlay-card.gm-player-card { max-width: none; max-height: none; background-color: var(--background-color); }
+.gm-player { position: relative; display: flex; overflow: hidden; background: #000; }
+.gm-player iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #000; }
+.gm-player-note { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 1.5rem; font-size: 0.8rem; letter-spacing: 1px; text-align: center; pointer-events: none; color: rgba(var(--text-color-rgb), 0.75); }
+.gm-player-foot { justify-content: space-between; }
+.gm-player-keys { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-neon); font-size: 0.72rem; letter-spacing: 1px; color: rgba(var(--text-color-rgb), 0.75); }
+
+@media (max-width: 800px) {
+  :is(.is-more, .is-self) .gm-card { grid-template-columns: 8rem minmax(0, 1fr); }
+  :is(.is-more, .is-self) .gm-actions { grid-column: 1 / -1; padding: 0.7rem; border-top: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.4); }
+}
+@media (max-width: 640px) {
+  .gm-tier.is-main { grid-template-columns: minmax(0, 1fr); }
+  .is-lead .gm-media { aspect-ratio: 16 / 9; }
+  .is-lead .gm-info { margin-top: -2.4rem; padding: 0 1rem; }
+  .is-lead .gm-title { font-size: 1.5rem; }
+  .is-lead .gm-text { font-size: 0.85rem; }
+  .is-lead .gm-actions { flex-wrap: wrap; padding: 0.9rem 1rem 1rem; }
+  .is-lead .pj-btn.is-play { flex-basis: 100%; }
+}
+@media (max-width: 480px) {
+  :is(.is-more, .is-self) .gm-card { grid-template-columns: 6rem minmax(0, 1fr); }
+  :is(.is-more, .is-self) .gm-info { padding: 0.6rem 0.8rem; }
+}

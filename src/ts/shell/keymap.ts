@@ -6,7 +6,7 @@
 import { closeTop } from "./overlay.js";
 import { navigate } from "./router.js";
 
-export type Action = "palette" | "search" | "mood" | "vibe" | "zen" | "music" | "help" | "home" | "about" | "blog" | "projects";
+export type Action = "palette" | "search" | "mood" | "vibe" | "zen" | "music" | "help" | "home" | "about" | "blog" | "projects" | "games";
 // label is the shortcut sheet's line.
 export const KEYS: { keys: string; label: string; action?: Action }[] = [
   { keys: "Ctrl K", label: "command palette", action: "palette" },
@@ -14,6 +14,7 @@ export const KEYS: { keys: string; label: string; action?: Action }[] = [
   { keys: "g a", label: "go to about", action: "about" },
   { keys: "g b", label: "go to the blog", action: "blog" },
   { keys: "g p", label: "go to projects", action: "projects" },
+  { keys: "g g", label: "go to games", action: "games" },
   { keys: "/", label: "search the blog list, else open the palette", action: "search" },
   { keys: "v", label: "change mood: the next wallpaper and palette", action: "mood" },
   { keys: "Shift V", label: "mood settings: pick a wallpaper, palette, motion", action: "vibe" },
@@ -23,7 +24,7 @@ export const KEYS: { keys: string; label: string; action?: Action }[] = [
   { keys: "Esc", label: "close the top overlay" },
 ];
 
-export const PAGES: Partial<Record<Action, string>> = { home: "/", about: "/about/", blog: "/blog/", projects: "/projects/" };
+export const PAGES: Partial<Record<Action, string>> = { home: "/", about: "/about/", blog: "/blog/", projects: "/projects/", games: "/games/" };
 
 const apple = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -84,7 +85,7 @@ export function startKeymap(): void {
     if (pendingG) {
       const fresh = Date.now() - pendingG < 1000;
       pendingG = 0;
-      const to = ({ h: "home", a: "about", b: "blog", p: "projects" } as const)[e.key as "h" | "a" | "b" | "p"];
+      const to = ({ h: "home", a: "about", b: "blog", p: "projects", g: "games" } as const)[e.key as "h" | "a" | "b" | "p" | "g"];
       if (fresh && to) {
         if (trigger(to)) e.preventDefault();
         return;

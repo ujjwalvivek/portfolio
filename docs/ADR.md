@@ -508,6 +508,16 @@ Real loading keeps honest indicators: the GitHub navigator while it fetches, mai
 
 **Consequences.** palettes.ts generates each end from the accent's hue, saturation and lightness. colour.ts no longer derives a dominant colour. Section 11.3's table of literal v3 values is historical.
 
+### D-028: One Games page, games stay deployed where they are
+
+**Status.** Proposed, built on branch games, waiting for Vivek's review.
+
+**Decision.** /games/ lists every public game from data/games.toml, ordered by the work in it. Play opens a player over the page that frames the game's own site, at /games/?play=<id>. Games without a site of their own (Dino Blink, Requiem) run from the vendored npm package under /games/. Clips and posters come from one base address, extra.games_media in config.toml.
+
+**Why.** One place to show and play them without a second host to keep up, and without a new release of the portfolio each time a game changes. The games are on subdomains, so their saves are the same in the player and on their own site.
+
+**Limits.** A game that refuses frames (chess) opens in a new tab: frame = false in its entry. A new game site needs its address added to frame-src in static/_headers.
+
 ## 8. Repositories and locations
 
 | Repo      | Role                     | Where work happens                                                     | Notes                                               |
@@ -700,6 +710,7 @@ From the mixed palette, one colour module computes what v3's ColorUtils computed
 | /bg-test                    | 301 to /?vibe                                         |
 | /posts/meta.json            | kept as a Zola-generated JSON for external readers    |
 | /games/dino-blink.html      | kept as a static file                                 |
+| /games/                     | new page (D-028)                                      |
 | /media/*                    | kept                                                  |
 
 ## 14. Validation and budgets
@@ -864,3 +875,4 @@ Merge v4 into main, deploy, verify live, tag v4.0.0, update the root list and Pr
 - 2026-11-19: Languages back on About after recent projects, drawn as a pixel tide on a canvas (square cells like root's heatmap, accent crest cell, stepped at 12 fps), from echopoint's /v1/langv2 keeping only its Languages category (frameworks and esolangs left out with echopoint's own lists). Legend numbers share the names' size and baseline.
 - 2026-11-19: M8 done. v4 merged into main (c90c9cb, release merge) and deployed to production by the site workflow; live checks: every page 200, v3 .md links 301 to their pages, CSP served, fonts immutable. The v4 devlog post (log_0011) carries the header game in the root palette as its picture. Tagged v4.0.0 with a GitHub release; root's portfolio row has a v4 devlog badge (root c1e7217). Open for Vivek: the cross-browser pass on Zen without WebGPU, a phone, Firefox and Safari, and Turnstile mail end to end on the live domain.
 - 2026-11-19: Work moves to main; v4 stays as an archive branch. GPU device loss (seen live as Dawn's vkCreateSemaphore VK_ERROR_INITIALIZATION_FAILED, the header going black) is now recovered: the page watches Journey's "Engine Device" and Substrate's device, and on loss replaces the game with a fresh module instance and rebuilds the wallpaper on its canvas, at most twice each before the plain fallbacks; tested with a real GPU process crash. README rewritten for v4. The post image is the lossless capture, with its own thumbnail crop; the portrait caption's rule runs edge to edge, dashed.
+- 2026-12-22: Games page built on branch games as a local preview (D-028): 19 games, a player, a fourth home card, g g, palette entries. The /games/* header rule now names the two game frames, so the page keeps the site CSP. Clips are not uploaded yet.
