@@ -119,6 +119,7 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 /* Rows: a small picture, the words, the buttons. */
 .is-more .gm-card { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; align-items: center; }
 .is-more .gm-media { align-self: stretch; height: auto; min-height: 6.2rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
+@media (min-width: 801px) { #rubis :is(img, video) { object-position: 0 50%; } } /* the little cube at the left stays in view */
 .is-more .gm-info { gap: 0.3rem; padding: 0.7rem 1.1rem; }
 .is-more .gm-title { font-size: 0.92rem; }
 .is-more .gm-text { font-size: 0.78rem; line-height: 1.5; }
