@@ -7,7 +7,7 @@
 .gm-tier { display: grid; gap: 20px; margin-bottom: 1.2rem; }
 .gm-tier[hidden], .gm-card[hidden] { display: none; }
 .gm-tier.is-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gm-tier.is-self, .gm-tier.is-more { margin-top: 2.4rem; }
+.gm-tier.is-self, .gm-tier.is-quick, .gm-tier.is-more { margin-top: 2.4rem; }
 .gm-tier.is-more { gap: 0.8rem; }
 .gm-tier-title {
   display: flex;
@@ -100,6 +100,15 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 .is-self .gm-title { font-size: 1rem; }
 .is-self .gm-text { font-size: 0.8rem; }
 
+/* Between those and the rows: two across, the picture beside the words. */
+.gm-tier.is-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.is-quick .gm-tier-title { grid-column: 1 / -1; margin-bottom: -0.4rem; }
+.is-quick .gm-card { display: grid; grid-template-columns: 14rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
+.is-quick .gm-media { grid-row: 1 / -1; height: auto; min-height: 11rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
+#dino-blink :is(img, video) { object-position: 0 50%; } /* the dino runs at the left edge */
+.is-quick .gm-title { font-size: 1rem; }
+.is-quick .gm-text { font-size: 0.8rem; }
+
 /* Rows: a small picture, the words, the buttons. */
 .is-more .gm-card { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; align-items: center; }
 .is-more .gm-media { align-self: stretch; height: auto; min-height: 6.2rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
@@ -119,7 +128,7 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 .gm-player-keys { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-neon); font-size: 0.72rem; letter-spacing: 1px; color: rgba(var(--text-color-rgb), 0.75); }
 
 @media (max-width: 800px) {
-  .gm-tier.is-self { grid-template-columns: minmax(0, 1fr); }
+  .gm-tier:is(.is-self, .is-quick) { grid-template-columns: minmax(0, 1fr); }
   .is-self .gm-card { display: grid; grid-template-columns: 16rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
   .is-self .gm-media { grid-row: 1 / -1; height: auto; min-height: 12rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
   .is-more .gm-card { grid-template-columns: 8rem minmax(0, 1fr); }
@@ -127,8 +136,8 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 }
 @media (max-width: 640px) {
   .gm-tier.is-main { grid-template-columns: minmax(0, 1fr); }
-  .is-self .gm-card { display: flex; }
-  .is-self .gm-media { height: round(100cqw * var(--gm-ratio), 1px); border-right: 0; border-bottom: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
+  :is(.is-self, .is-quick) .gm-card { display: flex; }
+  :is(.is-self, .is-quick) .gm-media { min-height: 0; height: round(100cqw * var(--gm-ratio), 1px); border-right: 0; border-bottom: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
   .is-lead .gm-media { --gm-ratio: 0.5625; }
   .is-lead .gm-info { margin-top: -2.3rem; padding: 0 1rem; }
   .is-lead .gm-title { font-size: 1.5rem; }

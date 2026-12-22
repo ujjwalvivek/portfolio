@@ -1,7 +1,7 @@
 # Games. Rendered by templates/games.html; adding a game is one entry here plus a clip. Order here is the page order.
 # An id is stable: it is the anchor (/games/#svg-metro), the player link (/games/?play=svg-metro) and the media's file name.
 #
-# tier      lead (one, across the page), main (cards), more (rows), self (three smaller cards: programs that do the playing)
+# tier      lead (one, across the page), main (cards), self (three smaller cards: programs that do the playing), quick (two, picture beside the text), more (rows)
 # text      what it is, one or two plain sentences
 # made      language and engine, first one first
 # on        browser, desktop: what the filters and the status line go by
@@ -177,7 +177,7 @@ clip = true
 
 [[games]]
 id = "dino-blink"
-tier = "more"
+tier = "quick"
 title = "Dino Blink"
 text = "An endless runner about a dino who blinks instead of jumping. It began as an easter egg on this site."
 made = ["Rust", "Journey"]
@@ -191,7 +191,7 @@ clip = true
 
 [[games]]
 id = "stonk"
-tier = "more"
+tier = "quick"
 title = "Stonk Climb Racing"
 text = "The stock chart is the road. Pick a ticker, drive over it, collect coins, don't crash."
 made = ["TypeScript", "Matter.js"]
