@@ -245,6 +245,7 @@ text = "A multiplayer horror shooter from 2021, never released. The project brok
 made = ["Unity", "C#"]
 on = []
 code = "https://github.com/ujjwalvivek/TheReckoning"
+clip = true
 
 [[games]]
 id = "chessengine"
