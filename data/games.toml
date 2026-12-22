@@ -222,6 +222,7 @@ made = ["Go", "Loom"]
 on = ["desktop"]
 download = "https://loom.ujjwalvivek.com/"
 code = "https://github.com/ujjwalvivek/loom/tree/main/examples"
+clip = true
 
 [[games]]
 id = "requiem"
