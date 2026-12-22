@@ -140,16 +140,14 @@ code = "https://github.com/ujjwalvivek/svgmetro"
 clip = true
 
 [[games]]
-id = "rubis"
+id = "loom-mario"
 tier = "main"
-title = "Rubis"
-text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
-made = ["JavaScript", "Three.js"]
-on = ["browser"]
-play = "https://rubis.ujjwalvivek.com/"
-keys = "drag a layer to turn it, drag outside to look around"
-touch = true
-code = "https://github.com/ujjwalvivek/rubis"
+title = "Loom Mario"
+text = "The platformer that ships with Loom, my Go engine. It also runs in a terminal."
+made = ["Go", "Loom"]
+on = ["desktop"]
+download = "https://loom.ujjwalvivek.com/"
+code = "https://github.com/ujjwalvivek/loom/tree/main/examples"
 clip = true
 
 [[games]]
@@ -214,14 +212,16 @@ code = "https://github.com/ujjwalvivek/voxelhalla"
 clip = true
 
 [[games]]
-id = "loom-mario"
+id = "rubis"
 tier = "more"
-title = "Loom Mario"
-text = "The platformer that ships with Loom, my Go engine. It also runs in a terminal."
-made = ["Go", "Loom"]
-on = ["desktop"]
-download = "https://loom.ujjwalvivek.com/"
-code = "https://github.com/ujjwalvivek/loom/tree/main/examples"
+title = "Rubis"
+text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
+made = ["JavaScript", "Three.js"]
+on = ["browser"]
+play = "https://rubis.ujjwalvivek.com/"
+keys = "drag a layer to turn it, drag outside to look around"
+touch = true
+code = "https://github.com/ujjwalvivek/rubis"
 clip = true
 
 [[games]]
