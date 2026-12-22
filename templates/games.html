@@ -18,6 +18,10 @@
       <h1 id="pj-title">Games Directory</h1>
       <p>jump in. die a bunch. have fun.</p>
     </div>
+    <div class="gm-tools">
+      <button class="pj-btn gm-random" type="button" title="Play one at random" data-gm-random><svg class="icon" aria-hidden="true"><use href="/icons.svg#ri-dice-fill"/></svg>Random</button>
+      <button class="gm-auto" type="button" role="switch" aria-checked="false" title="Play every clip that is on screen" data-gm-auto><span class="gm-auto-box" aria-hidden="true"></span>Autoplay</button>
+    </div>
     <span class="pj-corners" aria-hidden="true"></span>
   </header>
 
@@ -29,8 +33,6 @@
         <button class="pj-filter" type="button" aria-pressed="true" data-gm-filter="all">--All</button>
         <button class="pj-filter" type="button" aria-pressed="false" data-gm-filter="browser">--Browser</button>
         <button class="pj-filter" type="button" aria-pressed="false" data-gm-filter="desktop">--Desktop</button>
-        <button class="pj-filter gm-random" type="button" title="Play one at random" data-gm-random><svg class="icon" aria-hidden="true"><use href="/icons.svg#ri-dice-fill"/></svg>Random</button>
-        <button class="pj-filter gm-auto" type="button" aria-pressed="false" title="Play every clip that is on screen" data-gm-auto><svg class="icon" aria-hidden="true"><use href="/icons.svg#ri-play-fill"/></svg>Autoplay</button>
       </div>
       <p class="pj-status" role="status">active filter: <span class="pj-status-filter" data-gm-active>all</span> <span class="pj-status-count"><span data-gm-count>{{ total }}</span> games found</span> <span class="pj-ok">[OK]</span></p>
     </div>

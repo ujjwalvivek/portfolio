@@ -1,8 +1,15 @@
 /* Games. The hero, panel, tags, buttons and end line are projects.css; this file adds the pictures and the player.
    Same states as everywhere: dashed while inert, solid 2px in the accent when hovered, focused or linked to. */
 
-.gm-random, .gm-auto { display: inline-flex; align-items: center; gap: 0.4rem; }
-:is(.gm-random, .gm-auto) .icon { font-size: 0.95rem; }
+/* Not filters, so not in the filter panel: a button and a switch at the end of the title bar. */
+.gm-tools { display: flex; align-items: center; gap: 1.2rem; padding: 0 1.4rem; }
+.gm-random { flex: none; padding-inline: 0.9rem; font-family: var(--font-neon); cursor: pointer; }
+.gm-random:hover, .gm-random:focus-visible { color: var(--dynamic-dominant-color); border-style: solid; border-color: var(--dynamic-dominant-color); background-color: rgba(var(--dynamic-dominant-color-rgb), 0.12); }
+.gm-auto { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.3rem; font-family: var(--font-neon); font-size: 0.85rem; line-height: 1; color: rgba(var(--text-color-rgb), 0.75); background: none; border: 0; cursor: pointer; }
+.gm-auto:hover, .gm-auto[aria-checked="true"] { color: var(--text-color); }
+/* the shell's wallpaper switch, smaller: a framed square, filled while on */
+.gm-auto-box { width: 1rem; height: 1rem; padding: 2px; border: 1.5px solid currentColor; }
+.gm-auto[aria-checked="true"] .gm-auto-box { border-color: var(--dynamic-dominant-color); background: var(--dynamic-dominant-color) content-box; }
 
 .gm-tier { display: grid; gap: 20px; margin-bottom: 1.2rem; }
 .gm-tier[hidden], .gm-card[hidden] { display: none; }
@@ -136,6 +143,9 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 }
 @media (max-width: 640px) {
   .gm-tier.is-main { grid-template-columns: minmax(0, 1fr); }
+  .games .pj-hero { flex-wrap: wrap; }
+  .games .pj-hero-icon { align-self: stretch; }
+  .gm-tools { flex-basis: 100%; justify-content: space-between; padding: 0.7rem 1rem; border-top: 2px dashed rgba(var(--dynamic-dominant-color-rgb), 0.2); }
   :is(.is-self, .is-quick) .gm-card { display: flex; }
   :is(.is-self, .is-quick) .gm-media { min-height: 0; height: round(100cqw * var(--gm-ratio), 1px); border-right: 0; border-bottom: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
   .is-lead .gm-media { --gm-ratio: 0.5625; }

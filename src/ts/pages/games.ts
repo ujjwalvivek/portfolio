@@ -92,7 +92,7 @@ export function mount(root: HTMLElement): () => void {
     decide(card);
   };
   const want = (card: HTMLElement, on: boolean) => mark(pointed, card, on);
-  const showAuto = () => autoKey?.setAttribute("aria-pressed", String(auto()));
+  const showAuto = () => autoKey?.setAttribute("aria-checked", String(auto()));
   showAuto();
   // On touch the middle third of the screen decides.
   const seen = new IntersectionObserver(
