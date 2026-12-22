@@ -35,7 +35,7 @@
     </div>
   </div>
 
-  {%- for t in [["lead", ""], ["main", ""], ["more", "smaller ones"], ["self", "these play themselves"]] %}
+  {%- for t in [["lead", ""], ["main", ""], ["self", "these play themselves"], ["more", "smaller ones"]] %}
   {%- set tier = t[0] %}
   <div class="gm-tier is-{{ tier }}" data-gm-tier>
     {%- if t[1] %}<h2 class="gm-tier-title">{{ t[1] }}</h2>{% endif %}

@@ -7,7 +7,8 @@
 .gm-tier { display: grid; gap: 1.2rem; margin-bottom: 1.2rem; }
 .gm-tier[hidden], .gm-card[hidden] { display: none; }
 .gm-tier.is-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gm-tier.is-more, .gm-tier.is-self { gap: 0.8rem; margin-top: 2.4rem; }
+.gm-tier.is-self, .gm-tier.is-more { margin-top: 2.4rem; }
+.gm-tier.is-more { gap: 0.8rem; }
 .gm-tier-title {
   display: flex;
   align-items: center;
@@ -86,14 +87,21 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 .is-lead .gm-actions { padding: 1.1rem 1.4rem 1.4rem; }
 .is-lead .pj-btn { padding-block: 0.65rem; }
 
+/* The middle size: three across with a squarer picture, since what they play on is a board. */
+.gm-tier.is-self { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.is-self .gm-tier-title { grid-column: 1 / -1; margin-bottom: -0.4rem; }
+.is-self .gm-media { aspect-ratio: 4 / 3; }
+.is-self .gm-title { font-size: 1rem; }
+.is-self .gm-text { font-size: 0.8rem; }
+
 /* Rows: a small picture, the words, the buttons. */
-:is(.is-more, .is-self) .gm-card { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; align-items: center; }
-:is(.is-more, .is-self) .gm-media { align-self: stretch; aspect-ratio: auto; min-height: 6.2rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
-:is(.is-more, .is-self) .gm-info { gap: 0.3rem; padding: 0.7rem 1.1rem; }
-:is(.is-more, .is-self) .gm-title { font-size: 0.92rem; }
-:is(.is-more, .is-self) .gm-text { font-size: 0.78rem; line-height: 1.5; }
-:is(.is-more, .is-self) .gm-tags { margin-top: 0; }
-:is(.is-more, .is-self) .gm-actions { padding: 0 0.75rem 0 0; }
+.is-more .gm-card { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; align-items: center; }
+.is-more .gm-media { align-self: stretch; aspect-ratio: auto; min-height: 6.2rem; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
+.is-more .gm-info { gap: 0.3rem; padding: 0.7rem 1.1rem; }
+.is-more .gm-title { font-size: 0.92rem; }
+.is-more .gm-text { font-size: 0.78rem; line-height: 1.5; }
+.is-more .gm-tags { margin-top: 0; }
+.is-more .gm-actions { padding: 0 0.75rem 0 0; }
 
 /* The player: the shell's overlay, as large as the space between the bars allows. */
 .overlay:has(.gm-player-card) { align-items: stretch; padding-inline: 0.6rem; }
@@ -105,11 +113,16 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
 .gm-player-keys { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-neon); font-size: 0.72rem; letter-spacing: 1px; color: rgba(var(--text-color-rgb), 0.75); }
 
 @media (max-width: 800px) {
-  :is(.is-more, .is-self) .gm-card { grid-template-columns: 8rem minmax(0, 1fr); }
-  :is(.is-more, .is-self) .gm-actions { grid-column: 1 / -1; padding: 0.7rem; border-top: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.4); }
+  .gm-tier.is-self { grid-template-columns: minmax(0, 1fr); }
+  .is-self .gm-card { display: grid; grid-template-columns: 16rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .is-self .gm-media { grid-row: 1 / -1; border-bottom: 0; border-right: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
+  .is-more .gm-card { grid-template-columns: 8rem minmax(0, 1fr); }
+  .is-more .gm-actions { grid-column: 1 / -1; padding: 0.7rem; border-top: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.4); }
 }
 @media (max-width: 640px) {
   .gm-tier.is-main { grid-template-columns: minmax(0, 1fr); }
+  .is-self .gm-card { display: flex; }
+  .is-self .gm-media { border-right: 0; border-bottom: 1px dashed rgba(var(--dynamic-dominant-color-rgb), 0.6); }
   .is-lead .gm-media { aspect-ratio: 16 / 9; }
   .is-lead .gm-info { margin-top: -2.4rem; padding: 0 1rem; }
   .is-lead .gm-title { font-size: 1.5rem; }
@@ -118,6 +131,6 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
   .is-lead .pj-btn.is-play { flex-basis: 100%; }
 }
 @media (max-width: 480px) {
-  :is(.is-more, .is-self) .gm-card { grid-template-columns: 6rem minmax(0, 1fr); }
-  :is(.is-more, .is-self) .gm-info { padding: 0.6rem 0.8rem; }
+  .is-more .gm-card { grid-template-columns: 6rem minmax(0, 1fr); }
+  .is-more .gm-info { padding: 0.6rem 0.8rem; }
 }

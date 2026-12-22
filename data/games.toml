@@ -1,7 +1,7 @@
 # Games. Rendered by templates/games.html; adding a game is one entry here plus a clip. Order here is the page order.
 # An id is stable: it is the anchor (/games/#svg-metro), the player link (/games/?play=svg-metro) and the media's file name.
 #
-# tier      lead (one, across the page), main (cards), more (rows), self (rows: programs that do the playing)
+# tier      lead (one, across the page), main (cards), more (rows), self (three smaller cards: programs that do the playing)
 # text      what it is, one or two plain sentences
 # made      language and engine, first one first
 # on        browser, desktop: what the filters and the status line go by
@@ -249,14 +249,14 @@ code = "https://github.com/ujjwalvivek/TheReckoning"
 id = "chessengine"
 tier = "self"
 title = "Chessengine"
-text = "A chess engine written from scratch. Play it, or have it take your game apart."
+text = "A chess engine written from scratch. Play it, or have it take your game apart. In the clip it plays itself."
 made = ["Rust", "WASM"]
 on = ["browser"]
 play = "https://chess.ujjwalvivek.com/"
 frame = false
 touch = true
 code = "https://github.com/ujjwalvivek/chessengine"
-still = true
+clip = true
 
 [[games]]
 id = "mazerunner"
