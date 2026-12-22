@@ -1,10 +1,13 @@
 // Games. Zola renders every card, link and count from data/games.toml; this module only:
 //   filters the cards (--all, --browser, --desktop), keeping the choice in ?filter= as Projects does;
-//   plays the clips: the lead's while it is on screen, a card's while it is hovered or focused, and on touch screens the
-//   one nearest the middle. A clip is not requested before it is first played, and none play under reduced motion;
+//   plays the clips: the lead's while it is on screen, a card's while it is hovered or focused, and with Autoplay on every
+//   one on screen (on touch, where it starts on, the one nearest the middle). A clip is not requested before it is first
+//   played, and none play under reduced motion unless Autoplay was turned on by hand;
+//   deals Random like a shuffled deck: no game again until the others have been opened;
 //   opens Play in the page's player, at /games/?play=<id>, and marks the card named in the hash.
 
 import { closePlayer, openPlayer } from "../features/game-player.js";
+import { load, save } from "../lib/store.js";
 
 type Filter = "all" | "browser" | "desktop";
 const FILTERS: readonly Filter[] = ["all", "browser", "desktop"];
@@ -50,12 +53,16 @@ export function mount(root: HTMLElement): () => void {
   // Clips
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const autoKey = section.querySelector<HTMLButtonElement>("[data-gm-auto]");
+  let chosen = load<boolean | null>("games-autoplay", null); // null until the key is pressed once
+  const auto = () => chosen ?? (touch && !still.matches);
   let covered = false; // an overlay is open
+  const onScreen = new Set<HTMLElement>(), pointed = new Set<HTMLElement>();
   const wanted = new Set<HTMLElement>();
   const video = (card: HTMLElement) => card.querySelector<HTMLVideoElement>(".gm-media video");
   const sync = (card: HTMLElement) => {
     if (!("gmClip" in card.dataset)) return;
-    const on = wanted.has(card) && !covered && !still.matches;
+    const on = wanted.has(card) && !covered && (!still.matches || chosen === true);
     let v = video(card);
     if (!on) {
       v?.pause();
@@ -71,37 +78,63 @@ export function mount(root: HTMLElement): () => void {
     const clip = v;
     clip.play().then(() => wanted.has(card) && clip.classList.add("is-on"), () => {}); // refused or cut short: the picture stays
   };
-  const want = (card: HTMLElement, on: boolean) => {
+  const lead = section.querySelector<HTMLElement>(".is-lead [data-gm-id]");
+  const decide = (card: HTMLElement) => {
+    const on = pointed.has(card) || (onScreen.has(card) && (card === lead || auto()));
     if (on === wanted.has(card)) return;
     if (on) wanted.add(card);
     else wanted.delete(card);
     sync(card);
   };
-  const lead = section.querySelector<HTMLElement>(".is-lead [data-gm-id]");
-  // On touch the middle third of the screen decides; with a pointer only the lead goes by position.
+  const mark = (set: Set<HTMLElement>, card: HTMLElement, on: boolean) => {
+    if (on) set.add(card);
+    else set.delete(card);
+    decide(card);
+  };
+  const want = (card: HTMLElement, on: boolean) => mark(pointed, card, on);
+  const showAuto = () => autoKey?.setAttribute("aria-pressed", String(auto()));
+  showAuto();
+  // On touch the middle third of the screen decides.
   const seen = new IntersectionObserver(
-    (entries) => entries.forEach((e) => want(e.target as HTMLElement, e.isIntersecting)),
+    (entries) => entries.forEach((e) => mark(onScreen, e.target as HTMLElement, e.isIntersecting)),
     { rootMargin: touch ? "-34% 0px -34% 0px" : "0px" },
   );
   for (const card of cards) {
-    if (touch || card === lead) seen.observe(card);
+    seen.observe(card);
     if (touch || card === lead) continue;
     card.addEventListener("pointerenter", () => want(card, true), { signal });
     card.addEventListener("pointerleave", () => want(card, card.contains(document.activeElement)), { signal });
     card.addEventListener("focusin", () => want(card, true), { signal });
     card.addEventListener("focusout", (e) => want(card, card.contains(e.relatedTarget as Node | null) || card.matches(":hover")), { signal });
   }
-  still.addEventListener("change", () => cards.forEach(sync), { signal });
+  still.addEventListener("change", () => {
+    showAuto();
+    cards.forEach(decide);
+    cards.forEach(sync);
+  }, { signal });
   addEventListener("overlays", (e) => {
     covered = (e as CustomEvent<number>).detail > 0;
     cards.forEach(sync);
   }, { signal });
 
   // Player
+  const dealt = () => load<string[]>("games-dealt", []); // opened since the deck was last shuffled, newest last
+  const deal = (deck: HTMLElement[]) => {
+    const old = dealt();
+    let left = deck.filter((c) => !old.includes(c.dataset.gmId!));
+    if (!left.length) {
+      const ids = deck.map((c) => c.dataset.gmId!), last = old.filter((d) => ids.includes(d)).at(-1);
+      save("games-dealt", old.filter((d) => !ids.includes(d)));
+      left = deck.length > 1 ? deck.filter((c) => c.dataset.gmId !== last) : deck;
+    }
+    return left[Math.floor(Math.random() * left.length)];
+  };
   const play = (card?: HTMLElement) => {
     const key = playKey(card);
     if (!card || !key) return;
-    setParam("play", card.dataset.gmId!);
+    const id = card.dataset.gmId!;
+    save("games-dealt", [...dealt().filter((d) => d !== id), id]);
+    setParam("play", id);
     openPlayer({
       url: key.href, title: key.dataset.gmTitle ?? "", keys: key.dataset.gmKeys ?? "", gpu: "gmGpu" in key.dataset,
       closed: () => { if (!signal.aborted) setParam("play", null); },
@@ -113,8 +146,15 @@ export function mount(root: HTMLElement): () => void {
     if (isFilter(filter)) return apply(filter);
     if (at.closest("[data-gm-random]")) {
       const open = cards.filter((c) => !c.hidden && playKey(c));
-      const pool = open.length ? open : cards.filter(playKey);
-      return play(pool[Math.floor(Math.random() * pool.length)]);
+      return play(deal(open.length ? open : cards.filter(playKey)));
+    }
+    if (at.closest("[data-gm-auto]")) {
+      chosen = !auto();
+      save("games-autoplay", chosen);
+      showAuto();
+      cards.forEach(decide);
+      cards.forEach(sync);
+      return;
     }
     const link = at.closest<HTMLAnchorElement>("a[data-gm-play]");
     if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

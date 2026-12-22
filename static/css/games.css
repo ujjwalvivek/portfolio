@@ -1,8 +1,8 @@
 /* Games. The hero, panel, tags, buttons and end line are projects.css; this file adds the pictures and the player.
    Same states as everywhere: dashed while inert, solid 2px in the accent when hovered, focused or linked to. */
 
-.gm-random { display: inline-flex; align-items: center; gap: 0.4rem; }
-.gm-random .icon { font-size: 0.95rem; }
+.gm-random, .gm-auto { display: inline-flex; align-items: center; gap: 0.4rem; }
+:is(.gm-random, .gm-auto) .icon { font-size: 0.95rem; }
 
 .gm-tier { display: grid; gap: 20px; margin-bottom: 1.2rem; }
 .gm-tier[hidden], .gm-card[hidden] { display: none; }
