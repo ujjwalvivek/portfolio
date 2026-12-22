@@ -39,38 +39,27 @@ code = "https://github.com/ujjwalvivek/tinyts/tree/main/game"
 clip = true
 
 [[games]]
-id = "voxelhalla"
+id = "harbour"
 tier = "main"
-title = "Voxelhalla"
-text = "A grim voxel survivors game with room for 90,000 enemies at once. Three vessels, ten weapons, and a horde that grows by orders of magnitude after the second minute."
-made = ["C", "raylib"]
-on = ["desktop"]
-download = "https://github.com/ujjwalvivek/voxelhalla/releases/latest"
-code = "https://github.com/ujjwalvivek/voxelhalla"
+title = "Harbour"
+text = "My home server as a pixel-art town. Every service is a building, every device a boat, and the sun keeps the real time. It only runs at home, so this is one day of it, sped up."
+made = ["TypeScript", "Three.js", "Go"]
+on = []
+watch = "clip"
 clip = true
 
 [[games]]
-id = "8bitaxe"
+id = "journey-original"
 tier = "main"
-title = "8bitaxe"
-text = "One axe, one small forest. Chop, buy better tools, automate, and work up to harvesting it from orbit. The world is finite, and you can see it going."
-made = ["C", "raylib"]
-on = ["desktop"]
-download = "https://github.com/ujjwalvivek/8bitaxe/releases/latest"
-code = "https://github.com/ujjwalvivek/8bitaxe"
-clip = true
-
-[[games]]
-id = "svg-metro"
-tier = "main"
-title = "SVG Metro"
-text = "A Mini Metro-inspired transport sim where the whole game is one SVG file. Draw lines, move people, keep the stations from filling up."
-made = ["TypeScript", "SVG"]
+title = "Journey: The Original Portfolio"
+text = "A train crosses a bridge through dusk, monsoon and sakura, with weather, music and narration. A diorama made of shaders, three years in the making. It shares only its name with Journey, the engine."
+made = ["WebGPU", "WGSL"]
 on = ["browser"]
-play = "https://svgmetro.ujjwalvivek.com/"
-keys = "click stations to draw a line"
+play = "https://thejourney.ujjwalvivek.com/"
+keys = "space starts and stops the train, m next mood, h panel, r reset"
 touch = true
-code = "https://github.com/ujjwalvivek/svgmetro"
+gpu = true
+code = "https://github.com/ujjwalvivek/journey-original"
 clip = true
 
 [[games]]
@@ -100,6 +89,68 @@ code = "https://github.com/ujjwalvivek/davefuck"
 clip = true
 
 [[games]]
+id = "shadertrain"
+tier = "main"
+title = "ShaderTrain"
+text = "An endless night train past a city that one shader draws. Eight moods, each with its own sound, and stations you can stop at or skip."
+made = ["WebGPU", "WGSL", "Vue"]
+on = ["browser"]
+play = "https://shadertrain.ujjwalvivek.com/"
+keys = "e gets on, space stops the train, [ and ] change speed, h panel"
+touch = true
+gpu = true
+code = "https://github.com/ujjwalvivek/shadertrain"
+clip = true
+
+[[games]]
+id = "8bitaxe"
+tier = "main"
+title = "8bitaxe"
+text = "One axe, one small forest. Chop, buy better tools, automate, and work up to harvesting it from orbit. The world is finite, and you can see it going."
+made = ["C", "raylib"]
+on = ["desktop"]
+download = "https://github.com/ujjwalvivek/8bitaxe/releases/latest"
+code = "https://github.com/ujjwalvivek/8bitaxe"
+clip = true
+
+[[games]]
+id = "voxelhalla"
+tier = "main"
+title = "Voxelhalla"
+text = "A grim voxel survivors game with room for 90,000 enemies at once. Three vessels, ten weapons, and a horde that grows by orders of magnitude after the second minute."
+made = ["C", "raylib"]
+on = ["desktop"]
+download = "https://github.com/ujjwalvivek/voxelhalla/releases/latest"
+code = "https://github.com/ujjwalvivek/voxelhalla"
+clip = true
+
+[[games]]
+id = "svg-metro"
+tier = "main"
+title = "SVG Metro"
+text = "A Mini Metro-inspired transport sim where the whole game is one SVG file. Draw lines, move people, keep the stations from filling up."
+made = ["TypeScript", "SVG"]
+on = ["browser"]
+play = "https://svgmetro.ujjwalvivek.com/"
+keys = "click stations to draw a line"
+touch = true
+code = "https://github.com/ujjwalvivek/svgmetro"
+clip = true
+
+[[games]]
+id = "rubis"
+tier = "main"
+title = "Rubis"
+text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
+made = ["JavaScript", "Three.js"]
+on = ["browser"]
+play = "https://rubis.ujjwalvivek.com/"
+keys = "drag a layer to turn it, drag outside to look around"
+touch = true
+code = "https://github.com/ujjwalvivek/rubis"
+clip = true
+
+[[games]]
 id = "requiem"
 tier = "main"
 title = "Requiem"
@@ -122,57 +173,6 @@ on = ["browser"]
 play = "https://ironvesper.ujjwalvivek.com/"
 keys = "wasd move, mouse aim and fire, e interact, shift sprint, tab automap"
 code = "https://github.com/ujjwalvivek/htmlraycaster"
-clip = true
-
-[[games]]
-id = "rubis"
-tier = "main"
-title = "Rubis"
-text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
-made = ["JavaScript", "Three.js"]
-on = ["browser"]
-play = "https://rubis.ujjwalvivek.com/"
-keys = "drag a layer to turn it, drag outside to look around"
-touch = true
-code = "https://github.com/ujjwalvivek/rubis"
-clip = true
-
-[[games]]
-id = "journey-original"
-tier = "main"
-title = "Journey: The Original Portfolio"
-text = "A train crosses a bridge through dusk, monsoon and sakura, with weather, music and narration. A diorama made of shaders, three years in the making. It shares only its name with Journey, the engine."
-made = ["WebGPU", "WGSL"]
-on = ["browser"]
-play = "https://thejourney.ujjwalvivek.com/"
-keys = "space starts and stops the train, m next mood, h panel, r reset"
-touch = true
-gpu = true
-code = "https://github.com/ujjwalvivek/journey-original"
-clip = true
-
-[[games]]
-id = "shadertrain"
-tier = "main"
-title = "ShaderTrain"
-text = "An endless night train past a city that one shader draws. Eight moods, each with its own sound, and stations you can stop at or skip."
-made = ["WebGPU", "WGSL", "Vue"]
-on = ["browser"]
-play = "https://shadertrain.ujjwalvivek.com/"
-keys = "e gets on, space stops the train, [ and ] change speed, h panel"
-touch = true
-gpu = true
-code = "https://github.com/ujjwalvivek/shadertrain"
-clip = true
-
-[[games]]
-id = "harbour"
-tier = "main"
-title = "Harbour"
-text = "My home server as a pixel-art town. Every service is a building, every device a boat, and the sun keeps the real time. It only runs at home, so this is one day of it, sped up."
-made = ["TypeScript", "Three.js", "Go"]
-on = []
-watch = "clip"
 clip = true
 
 [[games]]
