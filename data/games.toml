@@ -114,14 +114,16 @@ code = "https://github.com/ujjwalvivek/8bitaxe"
 clip = true
 
 [[games]]
-id = "voxelhalla"
+id = "lunaland"
 tier = "main"
-title = "Voxelhalla"
-text = "A grim voxel survivors game with room for 90,000 enemies at once. Three vessels, ten weapons, and a horde that grows by orders of magnitude after the second minute."
-made = ["C", "raylib"]
-on = ["desktop"]
-download = "https://github.com/ujjwalvivek/voxelhalla/releases/latest"
-code = "https://github.com/ujjwalvivek/voxelhalla"
+title = "Lunaland"
+text = "A WebGPU port of Space Lander, a lunar lander from Shadertoy that runs its physics on the GPU."
+made = ["WGSL"]
+on = ["browser"]
+play = "https://lunaland.ujjwalvivek.com/"
+keys = "arrows rotate, space boosters"
+gpu = true
+code = "https://github.com/ujjwalvivek/lunaland"
 clip = true
 
 [[games]]
@@ -151,16 +153,14 @@ code = "https://github.com/ujjwalvivek/rubis"
 clip = true
 
 [[games]]
-id = "requiem"
+id = "greedysnek"
 tier = "main"
-title = "Requiem"
-text = "A stark bullet heaven: fewer, faster, deadlier enemies. You only move, the rest fires by itself. No image or sound files, all of it is made in code."
-made = ["Rust", "Journey"]
-on = ["browser"]
-play = "/games/requiem.html"
-keys = "wasd or arrows move, click an upgrade, space restarts"
-gpu = true
-code = "https://github.com/ujjwalvivek/requiem"
+title = "GreedySnek"
+text = "Snake in 3D, alone or against another player. An Android prototype from 2023."
+made = ["Unity", "C#"]
+on = []
+blog = "proj_0002_greedysnek"
+code = "https://github.com/ujjwalvivek/GreedySnek"
 clip = true
 
 [[games]]
@@ -203,16 +203,14 @@ code = "https://github.com/ujjwalvivek/stonkclimbracing"
 clip = true
 
 [[games]]
-id = "lunaland"
+id = "voxelhalla"
 tier = "more"
-title = "Lunaland"
-text = "A WebGPU port of Space Lander, a lunar lander from Shadertoy that runs its physics on the GPU."
-made = ["WGSL"]
-on = ["browser"]
-play = "https://lunaland.ujjwalvivek.com/"
-keys = "arrows rotate, space boosters"
-gpu = true
-code = "https://github.com/ujjwalvivek/lunaland"
+title = "Voxelhalla"
+text = "A grim voxel survivors game with room for 90,000 enemies at once. Three vessels, ten weapons, and a horde that grows by orders of magnitude after the second minute."
+made = ["C", "raylib"]
+on = ["desktop"]
+download = "https://github.com/ujjwalvivek/voxelhalla/releases/latest"
+code = "https://github.com/ujjwalvivek/voxelhalla"
 clip = true
 
 [[games]]
@@ -226,14 +224,16 @@ download = "https://loom.ujjwalvivek.com/"
 code = "https://github.com/ujjwalvivek/loom/tree/main/examples"
 
 [[games]]
-id = "greedysnek"
+id = "requiem"
 tier = "more"
-title = "GreedySnek"
-text = "Snake in 3D, alone or against another player. An Android prototype from 2023."
-made = ["Unity", "C#"]
-on = []
-blog = "proj_0002_greedysnek"
-code = "https://github.com/ujjwalvivek/GreedySnek"
+title = "Requiem"
+text = "A stark bullet heaven: fewer, faster, deadlier enemies. You only move, the rest fires by itself. No image or sound files, all of it is made in code."
+made = ["Rust", "Journey"]
+on = ["browser"]
+play = "/games/requiem.html"
+keys = "wasd or arrows move, click an upgrade, space restarts"
+gpu = true
+code = "https://github.com/ujjwalvivek/requiem"
 clip = true
 
 [[games]]
