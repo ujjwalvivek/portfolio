@@ -38,6 +38,8 @@ pub fn curtain_pointer(x: f32, y: f32) {
 }
 
 // How many games the page lists; the sky says it.
+// How many games the sky text says. The portfolio sets it from its page; root has no list to count,
+// so there this number is what shows: update it when a game is added to or removed from data/games.toml.
 static GAMES: AtomicU32 = AtomicU32::new(22);
 #[wasm_bindgen]
 pub fn curtain_games(n: u32) {

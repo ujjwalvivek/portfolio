@@ -1,4 +1,5 @@
 # Games. Rendered by templates/games.html; adding a game is one entry here plus a clip. Order here is the page order.
+# Adding or removing a game: this page counts by itself, but the footer on root.ujjwalvivek.com says a fixed number. Change GAMES in root/footer/src/curtain.rs too.
 # An id is stable: it is the anchor (/games/#svg-metro), the player link (/games/?play=svg-metro) and the media's file name.
 #
 # tier      lead (one, across the page), main (cards), self (three smaller cards: programs that do the playing), quick (two, picture beside the text), more (rows), mention (one, last, a wider picture beside the text)
@@ -161,6 +162,7 @@ text = "Snake in 3D, alone or against another player. An Android prototype from 
 made = ["Unity", "C#"]
 on = []
 blog = "proj_0002_greedysnek"
+download = "https://github.com/ujjwalvivek/GreedySnek/raw/main/AndroidBuild/GreedySnek.apk"
 code = "https://github.com/ujjwalvivek/GreedySnek"
 clip = true
 

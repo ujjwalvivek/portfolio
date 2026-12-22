@@ -71,7 +71,7 @@
         <a class="pj-btn is-play" href="{{ play | safe }}"{% if frame %} data-gm-play data-gm-title="{{ g.title }}" data-gm-keys="{{ g.keys | default(value="") }}"{% if g.gpu is defined %} data-gm-gpu{% endif %}{% else %} target="_blank" rel="noopener"{% endif %}><svg class="icon" aria-hidden="true"><use href="/icons.svg#ri-play-fill"/></svg>Play<span class="sr-only"> {{ g.title }}</span></a>
         {%- endif %}
         {%- set limit = 2 %}{% if tier == "lead" %}{% set limit = 3 %}{% endif %}{% if play and tier != "lead" %}{% set limit = 1 %}{% endif %}
-        {%- if play and tier == "main" %}{% set limit = 2 %}{% endif %}
+        {%- if tier == "main" %}{% set limit = 3 %}{% if play %}{% set limit = 2 %}{% endif %}{% endif %}
         {%- set_global used = 0 %}
         {%- for k in ["download", "watch", "code", "blog"] %}{% if g[k] is defined and used < limit %}{% set_global used = used + 1 %}
         {%- set href = g[k] %}{% if k == "blog" %}{% set post = get_page(path="blog/" ~ g[k] ~ ".md") %}{% set href = post.path %}{% endif %}{% if href == "clip" %}{% set href = own_clip %}{% endif %}
