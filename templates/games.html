@@ -47,7 +47,8 @@
     {%- set pic = clip or g.still | default(value=false) %}
     {#- the picture opens what the first button opens -#}
     {%- set_global main_href = play %}
-    {%- if not play %}{% set_global main_href = g.download | default(value=g.code) %}{% endif %}
+    {%- set own_clip = media ~ "/" ~ g.id ~ ".mp4" %}
+    {%- if not play %}{% set_global main_href = g.download | default(value=g.code | default(value=own_clip)) %}{% endif %}
     <article class="gm-card" id="{{ g.id }}" data-gm-id="{{ g.id }}" data-gm-on="{{ g.on | join(sep=" ") }}"{% if clip %} data-gm-clip{% endif %}>
       <a class="gm-media{% if not pic %} is-blank{% endif %}" href="{{ main_href | safe }}" tabindex="-1" aria-hidden="true"{% if play and frame %} data-gm-play{% else %} target="_blank" rel="noopener"{% endif %}>
         {%- if pic %}<img src="{{ media }}/{{ g.id }}.webp" alt="" width="800" height="450"{% if tier != "lead" %} loading="lazy"{% endif %} decoding="async">
@@ -69,7 +70,7 @@
         {%- if play and tier == "main" %}{% set limit = 2 %}{% endif %}
         {%- set_global used = 0 %}
         {%- for k in ["download", "watch", "code", "blog"] %}{% if g[k] is defined and used < limit %}{% set_global used = used + 1 %}
-        {%- set href = g[k] %}{% if k == "blog" %}{% set post = get_page(path="blog/" ~ g[k] ~ ".md") %}{% set href = post.path %}{% endif %}
+        {%- set href = g[k] %}{% if k == "blog" %}{% set post = get_page(path="blog/" ~ g[k] ~ ".md") %}{% set href = post.path %}{% endif %}{% if href == "clip" %}{% set href = own_clip %}{% endif %}
         <a class="pj-btn" href="{{ href | safe }}"{% if k != "blog" %} target="_blank" rel="noopener"{% endif %}><svg class="icon" aria-hidden="true"><use href="/icons.svg#{{ icons[k] }}"/></svg>{{ k | title }}<span class="sr-only">: {{ g.title }}</span></a>
         {%- endif %}{% endfor %}
       </div>

@@ -8,7 +8,7 @@
 # play      where it runs in a browser. It opens in the page's own player unless frame = false (sites that refuse frames)
 # keys      controls, shown under the player
 # touch     true when it can be played without a keyboard
-# download  release page; code, blog, watch: other links. A card shows play first, then one or two of the others, in the order download, watch, code, blog
+# download  release page; code, blog, watch: other links (watch = "clip" opens the entry's own clip). A card shows play first, then one or two of the others, in the order download, watch, code, blog
 # clip      true when <media>/<id>.mp4 exists; still = true when only <media>/<id>.webp does
 
 [[games]]
@@ -125,6 +125,19 @@ code = "https://github.com/ujjwalvivek/htmlraycaster"
 clip = true
 
 [[games]]
+id = "rubis"
+tier = "main"
+title = "Rubis"
+text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
+made = ["JavaScript", "Three.js"]
+on = ["browser"]
+play = "https://rubis.ujjwalvivek.com/"
+keys = "drag a layer to turn it, drag outside to look around"
+touch = true
+code = "https://github.com/ujjwalvivek/rubis"
+clip = true
+
+[[games]]
 id = "journey-original"
 tier = "main"
 title = "Journey: The Original Portfolio"
@@ -150,6 +163,16 @@ keys = "e gets on, space stops the train, [ and ] change speed, h panel"
 touch = true
 gpu = true
 code = "https://github.com/ujjwalvivek/shadertrain"
+clip = true
+
+[[games]]
+id = "harbour"
+tier = "main"
+title = "Harbour"
+text = "My home server as a pixel-art town. Every service is a building, every device a boat, and the sun keeps the real time. It only runs at home, so this is one day of it, sped up."
+made = ["TypeScript", "Three.js", "Go"]
+on = []
+watch = "clip"
 clip = true
 
 [[games]]
@@ -221,19 +244,6 @@ text = "A multiplayer horror shooter from 2021, never released. The project brok
 made = ["Unity", "C#"]
 on = []
 code = "https://github.com/ujjwalvivek/TheReckoning"
-
-[[games]]
-id = "rubis"
-tier = "self"
-title = "Rubis"
-text = "A twisty cube of any size. Scramble it, solve it yourself, or watch it solve itself move by move."
-made = ["JavaScript", "Three.js"]
-on = ["browser"]
-play = "https://rubis.ujjwalvivek.com/"
-keys = "drag a layer to turn it, drag outside to look around"
-touch = true
-code = "https://github.com/ujjwalvivek/rubis"
-clip = true
 
 [[games]]
 id = "chessengine"
