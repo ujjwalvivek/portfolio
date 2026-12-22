@@ -19,5 +19,5 @@ paths = "safe"
 cdn = "https://cdn.ujjwalvivek.com"
 echopoint = "https://echopoint.ujjwalvivek.com"
 github = "https://github.com/ujjwalvivek"
-# Clips and posters of /games/. Local while the page is a draft; upload the folder and point this at the CDN to go live.
-games_media = "/games-media"
+# Clips and posters of /games/, in the CDN bucket under games/. For a draft, put files in static/games-media and use "/games-media".
+games_media = "https://cdn.ujjwalvivek.com/games"
