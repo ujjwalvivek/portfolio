@@ -159,3 +159,45 @@ a.pj-btn.is-play:focus-visible { color: var(--background-color); }
   .is-more .gm-card { grid-template-columns: 6rem minmax(0, 1fr); }
   .is-more .gm-info { padding: 0.6rem 0.8rem; }
 }
+
+/* The strip at the foot (features/games-curtain.ts). It takes no room until its module is here, and none if it can't run.
+   The scene is 5:1; on a narrow screen it keeps its height and shows its middle. */
+.pj-end:has(+ .gm-curtain.is-mounted:not(.is-off)) { margin-bottom: 1.5rem; }
+.gm-curtain { height: 0; }
+.gm-curtain.is-mounted:not(.is-off) {
+  height: auto;
+  position: relative;
+  aspect-ratio: 5;
+  margin-bottom: 3rem;
+  overflow: hidden;
+  border: 2px dashed rgba(var(--dynamic-dominant-color-rgb), 0.35);
+  background: rgba(var(--background-color-rgb), 0.3);
+}
+@media (max-width: 52rem) {
+  .gm-curtain.is-mounted:not(.is-off) { aspect-ratio: auto; height: 10rem; }
+}
+.gm-curtain.is-over { cursor: pointer; }
+#curtain-canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100% !important;
+  width: auto !important;
+  aspect-ratio: 5;
+  transform: translateX(-50%);
+  display: block;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  image-rendering: pixelated;
+}
+.is-live > #curtain-canvas { opacity: 1; }
+/* The engine ignores a canvas under 200 device pixels tall, so on a 1x screen it is laid out at twice the size and halved. */
+@media (max-resolution: 1.49dppx) {
+  #curtain-canvas {
+    height: 200% !important;
+    transform: translateX(-50%) scale(0.5);
+    transform-origin: 50% 0;
+    image-rendering: auto;
+  }
+}

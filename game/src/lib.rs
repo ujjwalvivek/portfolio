@@ -12,6 +12,8 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use engine::{BloomSettings, Context, GameAction, GameApp, RenderLayer, SkyParams, Vec2};
 use wasm_bindgen::prelude::*;
 
+mod curtain;
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Page interface
 
@@ -166,6 +168,8 @@ const FONT: &[(char, [&str; 5])] = &[
     (',', ["000", "000", "000", "010", "100"]),
     ('.', ["000", "000", "000", "000", "010"]),
     ('&', ["010", "101", "010", "101", "011"]),
+    ('8', ["111", "101", "111", "101", "111"]),
+    ('?', ["111", "001", "011", "000", "010"]),
 ];
 
 fn text_width(text: &str, block: f32, spacing: f32) -> f32 {
@@ -1129,5 +1133,11 @@ impl AudioEngine {
 
 #[wasm_bindgen(start)]
 pub fn wasm_main() {
+    // One module, two scenes: the games page sets journeyScene before it starts its own copy (features/games-curtain.ts).
+    let scene = js_sys::Reflect::get(&js_sys::global(), &JsValue::from_str("journeyScene")).ok().and_then(|v| v.as_string());
+    if scene.as_deref() == Some("curtain") {
+        engine::run_wasm::<curtain::Curtain>();
+        return;
+    }
     engine::run_wasm::<HeaderGame>();
 }

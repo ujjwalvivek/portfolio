@@ -4,9 +4,11 @@
 //   one on screen (on touch, where it starts on, the one nearest the middle). A clip is not requested before it is first
 //   played, and none play under reduced motion unless Autoplay was turned on by hand;
 //   deals Random like a shuffled deck: no game again until the others have been opened;
+//   brings in the strip at the foot, the cast walking home, as it nears;
 //   opens Play in the page's player, at /games/?play=<id>, and marks the card named in the hash.
 
 import { closePlayer, openPlayer } from "../features/game-player.js";
+import { lazySection } from "../lib/lazy.js";
 import { load, save } from "../lib/store.js";
 
 type Filter = "all" | "browser" | "desktop";
@@ -171,6 +173,9 @@ export function mount(root: HTMLElement): () => void {
   };
   addEventListener("hashchange", target, { signal });
 
+  const foot = section.querySelector<HTMLElement>("[data-gm-curtain]");
+  const dropFoot = foot ? lazySection(foot, "/js/features/games-curtain.js") : () => {};
+
   const query = new URLSearchParams(location.search);
   const filter = query.get("filter");
   if (isFilter(filter) && filter !== "all") apply(filter);
@@ -185,6 +190,7 @@ export function mount(root: HTMLElement): () => void {
 
   return () => {
     stop.abort();
+    dropFoot();
     seen.disconnect();
     for (const card of cards) {
       const v = video(card);
