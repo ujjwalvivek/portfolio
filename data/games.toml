@@ -1,7 +1,7 @@
 # Games. Rendered by templates/games.html; adding a game is one entry here plus a clip. Order here is the page order.
 # An id is stable: it is the anchor (/games/#svg-metro), the player link (/games/?play=svg-metro) and the media's file name.
 #
-# tier      lead (one, across the page), main (cards), self (three smaller cards: programs that do the playing), quick (two, picture beside the text), more (rows)
+# tier      lead (one, across the page), main (cards), self (three smaller cards: programs that do the playing), quick (two, picture beside the text), more (rows), mention (one, last, a wider picture beside the text)
 # text      what it is, one or two plain sentences
 # made      language and engine, first one first
 # on        browser, desktop: what the filters and the status line go by
@@ -239,7 +239,7 @@ clip = true
 
 [[games]]
 id = "the-reckoning"
-tier = "more"
+tier = "mention"
 title = "The Reckoning"
 text = "A multiplayer horror shooter from 2021, never released. The project broke at 35 GB; these are the 44 scripts I got back."
 made = ["Unity", "C#"]
